@@ -1,0 +1,2934 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" id="apple-status-meta">
+  <meta name="apple-mobile-web-app-title" content="Year at a Glance">
+  <meta name="theme-color" id="theme-color-meta" content="#F7F3EB">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="icon" href="icon.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F7F3EB'/%3E%3Crect x='10' y='10' width='12' height='12' rx='3' fill='%23D98F66'/%3E%3Crect x='26' y='10' width='12' height='12' rx='3' fill='%23B8D8BA'/%3E%3Crect x='42' y='10' width='12' height='12' rx='3' fill='%236B9E78'/%3E%3Crect x='10' y='26' width='12' height='12' rx='3' fill='%23DDD5C7'/%3E%3Crect x='26' y='26' width='12' height='12' rx='3' fill='%23C26D4F'/%3E%3Crect x='42' y='26' width='12' height='12' rx='3' fill='%23B8D8BA'/%3E%3Crect x='10' y='42' width='12' height='12' rx='3' fill='%236B9E78'/%3E%3Crect x='26' y='42' width='12' height='12' rx='3' fill='%23D98F66'/%3E%3Crect x='42' y='42' width='12' height='12' rx='3' fill='%23E4DACB'/%3E%3C/svg%3E">
+  <title>Year at a Glance</title>
+  <style>
+    /* ============================================================
+       SUNLIT STATIONERY (LIGHT) + CANDLELIT PAPER (DARK)
+       Zero external library dependencies — pure CSS custom props
+       ============================================================ */
+    :root {
+      --bg: #F7F3EB;
+      --dot: rgba(120, 107, 94, 0.08);
+      --card: #FFFDF9;
+      --muted: #EFE9DD;
+      --muted-hover: #E7DFD0;
+      --border: #E4DACB;
+      --border-strong: #D5C8B5;
+      --text: #2D2620;
+      --text-2: #786B5E;
+      --text-3: #9D9082;
+      --accent: #C26D4F;
+      --accent-soft: rgba(194, 109, 79, 0.13);
+      --accent-text: #FFFDF9;
+      --sage: #6B8F71;
+      --sage-soft: rgba(107, 143, 113, 0.15);
+      --amber: #C98A2E;
+      --amber-soft: rgba(201, 138, 46, 0.14);
+      --danger: #B85450;
+      --danger-soft: rgba(184, 84, 80, 0.12);
+      --shadow: 0 1px 2px rgba(45, 38, 32, 0.04), 0 4px 14px rgba(45, 38, 32, 0.035);
+      --shadow-float: 0 12px 32px rgba(45, 38, 32, 0.18), 0 2px 6px rgba(45, 38, 32, 0.08);
+      --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, sans-serif;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --header-h: 44px;
+      --tabbar-h: 56px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #171411;
+      --dot: rgba(242, 234, 224, 0.038);
+      --card: #221E1A;
+      --muted: #2C2621;
+      --muted-hover: #352E28;
+      --border: #383129;
+      --border-strong: #4A4137;
+      --text: #F2EAE0;
+      --text-2: #A79A8C;
+      --text-3: #7A6F63;
+      --accent: #DE896A;
+      --accent-soft: rgba(222, 137, 106, 0.16);
+      --accent-text: #171411;
+      --sage: #84A98B;
+      --sage-soft: rgba(132, 169, 139, 0.16);
+      --amber: #E0A84E;
+      --amber-soft: rgba(224, 168, 78, 0.16);
+      --danger: #D87773;
+      --danger-soft: rgba(216, 119, 115, 0.16);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 14px rgba(0, 0, 0, 0.2);
+      --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.58);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+      background-size: 18px 18px;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Prevent iOS Safari auto-zoom on form fields */
+    input, select, textarea, button { font-family: inherit; color: inherit; }
+    input[type="text"], input[type="date"], textarea, select { font-size: 16px; }
+
+    button {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.4; pointer-events: none; }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* ============================================================
+       APP SHELL (strict 100dvh, centered mobile column)
+       ============================================================ */
+    .app-shell {
+      max-width: 520px;
+      height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+    }
+
+    .app-header {
+      flex-shrink: 0;
+      padding-top: var(--safe-top);
+      height: calc(var(--header-h) + var(--safe-top));
+      padding-left: 14px;
+      padding-right: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      z-index: 30;
+    }
+    .app-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text);
+    }
+
+    .app-main {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .app-main.scrollable {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px 12px 24px;
+    }
+    .app-main.locked {
+      overflow: hidden;
+      padding: 8px 10px 8px;
+    }
+
+    .bottom-nav {
+      flex-shrink: 0;
+      padding-bottom: var(--safe-bottom);
+      height: calc(var(--tabbar-h) + var(--safe-bottom));
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      z-index: 30;
+    }
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--text-3);
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+    .nav-btn svg { width: 21px; height: 21px; stroke-width: 1.8; }
+    .nav-btn.active { color: var(--accent); }
+    .nav-icon-wrap { position: relative; display: flex; }
+    .nav-badge-dot {
+      position: absolute;
+      top: -1px;
+      right: -3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      border: 1.5px solid var(--bg);
+    }
+
+    /* ============================================================
+       SHARED UI PRIMITIVES
+       ============================================================ */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 13px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--muted);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--muted-hover); }
+    .btn-primary { background: var(--accent); color: var(--accent-text); }
+    .btn-primary:hover { background: var(--accent); opacity: 0.92; }
+    .btn-soft { background: var(--accent-soft); color: var(--accent); }
+    .btn-sage { background: var(--sage-soft); color: var(--sage); }
+    .btn-amber { background: var(--amber-soft); color: var(--amber); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 9px; }
+    .btn-xs { padding: 4px 8px; font-size: 11px; border-radius: 8px; }
+    .btn-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-2);
+    }
+    .btn-icon:hover { background: var(--muted); color: var(--text); }
+    .btn-icon-sm { width: 28px; height: 28px; }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: var(--muted);
+      color: var(--text-2);
+      white-space: nowrap;
+    }
+    .chip-sage { background: var(--sage-soft); color: var(--sage); }
+    .chip-amber { background: var(--amber-soft); color: var(--amber); }
+    .chip-accent { background: var(--accent-soft); color: var(--accent); }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--muted);
+      padding: 2.5px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+    .segmented button {
+      padding: 4px 8px;
+      border-radius: 7.5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-2);
+      white-space: nowrap;
+    }
+    .segmented button.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(45, 38, 32, 0.1);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-2);
+      margin-bottom: 4px;
+    }
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      background: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 16px;
+      color: var(--text);
+      outline: none;
+    }
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      border-color: var(--accent);
+      background: var(--card);
+    }
+    .field-textarea { resize: vertical; min-height: 60px; line-height: 1.4; }
+
+    .row { display: flex; align-items: center; gap: 6px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .row-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 8px 0;
+    }
+    .muted { color: var(--text-2); font-size: 12.5px; }
+    .tiny { color: var(--text-3); font-size: 11px; }
+
+    /* ============================================================
+       TAB 1: TODAY (Auto-Collapsing Tracker Cards)
+       ============================================================ */
+    .date-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .date-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-2);
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .date-center-btn {
+      position: relative;
+      flex: 1;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-weight: 600;
+      font-size: 14px;
+      overflow: hidden;
+    }
+    .date-native-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .catchup-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--amber-soft);
+      border: 1px solid rgba(201, 138, 46, 0.28);
+      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 11px;
+      margin-bottom: 9px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .catchup-jump {
+      flex: 1;
+      text-align: left;
+      color: var(--amber);
+      font-weight: 650;
+      font-size: 12px;
+    }
+
+    .progress-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 5px;
+      background: var(--muted);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--sage);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Smooth accordion card */
+    .tcard {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      margin-bottom: 8px;
+      overflow: hidden;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .tcard-summary {
+      width: 100%;
+      min-height: 49px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+    }
+    .tcard-summary-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+    .check-circle {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--sage-soft);
+      color: var(--sage);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .tcard-summary-name {
+      font-weight: 600;
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tcard-summary-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .summary-tier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      max-width: 142px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+    .split-mini-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      border: 1px solid rgba(0,0,0,0.12);
+    }
+
+    .tcard-body-wrap {
+      display: grid;
+      grid-template-rows: 1fr;
+      transition: grid-template-rows 0.24s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.2s ease;
+      opacity: 1;
+    }
+    .tcard.collapsed .tcard-body-wrap {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .tcard-body-inner { overflow: hidden; }
+    .tcard-body {
+      padding: 12px 13px 11px;
+    }
+    .tcard-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .tcard-name { font-weight: 650; font-size: 15px; line-height: 1.2; }
+    .tcard-prompt { font-size: 11.5px; color: var(--text-2); margin-top: 2px; }
+
+    .tier-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1.5px solid rgba(0,0,0,0.07);
+      min-height: 36px;
+      opacity: 0.78;
+    }
+    .tier-pill.selected {
+      opacity: 1;
+      border-color: var(--text);
+      box-shadow: 0 2px 8px rgba(45, 38, 32, 0.16);
+    }
+    [data-theme="dark"] .tier-pill.selected { border-color: #FFFDF9; }
+    .tier-pill.dimmed { opacity: 0.56; }
+    .tier-pill.just-picked { transform: scale(0.98); box-shadow: 0 0 0 2px var(--sage); }
+
+    .note-bar {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      font-size: 12px;
+      color: var(--text-2);
+    }
+    .note-edit-box {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Empty state */
+    .empty-card {
+      text-align: center;
+      padding: 28px 18px;
+    }
+    .empty-pixels {
+      display: inline-grid;
+      grid-template-columns: repeat(4, 14px);
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+    .empty-pixels span { width: 14px; height: 14px; border-radius: 4px; }
+
+    /* ============================================================
+       TAB 2: YEARS (ZERO-SCROLL FULL YEAR + RIGHT-SIDE LEGEND)
+       ============================================================ */
+    .years-shell {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      gap: 6px;
+      overflow: hidden;
+    }
+    .years-switcher {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .years-title-btn {
+      flex: 1;
+      height: 36px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      box-shadow: var(--shadow);
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-weight: 650;
+      font-size: 14px;
+      min-width: 0;
+    }
+    .years-title-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .years-dropdown {
+      position: absolute;
+      top: 41px;
+      left: 42px;
+      right: 42px;
+      max-height: 290px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      box-shadow: var(--shadow-float);
+      z-index: 60;
+      padding: 6px;
+    }
+    .dd-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      text-align: left;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .dd-item:hover, .dd-item.active { background: var(--muted); }
+    .dd-divider {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-3);
+      padding: 7px 10px 3px;
+      border-top: 1px solid var(--border);
+      margin-top: 4px;
+    }
+    .mini-dots { display: inline-flex; gap: 2.5px; }
+    .mini-dots span { width: 7px; height: 7px; border-radius: 2px; border: 1px solid rgba(0,0,0,0.06); }
+
+    .years-controls {
+      flex-shrink: 0;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+    }
+    .yr-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 1px 3px;
+      height: 30px;
+    }
+    .yr-step-val {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 13.5px;
+      min-width: 38px;
+      text-align: center;
+    }
+
+    .year-card {
+      flex: 1;
+      min-height: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 9px;
+      display: flex;
+      gap: 9px;
+      overflow: hidden;
+    }
+    .year-grid-pane {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .year-legend-pane {
+      width: clamp(106px, 33%, 138px);
+      flex-shrink: 0;
+      border-left: 1px dashed var(--border);
+      padding-left: 9px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Classic 12x31 Grid */
+    .jgrid {
+      display: grid;
+      align-items: center;
+      justify-items: center;
+      user-select: none;
+    }
+    .jgrid-mh {
+      font-size: 8.5px;
+      font-weight: 700;
+      color: var(--text-3);
+      line-height: 1;
+      text-align: center;
+    }
+    .jgrid-dn {
+      font-size: 8px;
+      font-weight: 600;
+      color: var(--text-3);
+      line-height: 1;
+      justify-self: end;
+      padding-right: 2px;
+    }
+
+    /* Half-year Wk Heatmap (H1 + H2 side by side) */
+    .wk-halves {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 8px;
+    }
+    .wk-half-grid {
+      display: grid;
+      align-items: center;
+      justify-items: center;
+      user-select: none;
+    }
+    .wk-ml {
+      font-size: 7.5px;
+      font-weight: 700;
+      color: var(--text-3);
+      justify-self: end;
+      padding-right: 2px;
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .px {
+      position: relative;
+      display: block;
+      padding: 0;
+      border: none;
+      border-radius: 3px;
+      background: var(--muted);
+      transition: opacity 0.16s ease;
+    }
+    .px.invalid { background: transparent; pointer-events: none; }
+    .px.dimmed { opacity: 0.16; }
+    .px.gap {
+      background: var(--amber-soft);
+      box-shadow: inset 0 0 0 1px rgba(201, 138, 46, 0.72);
+    }
+    .px.today {
+      box-shadow: 0 0 0 1.6px var(--text);
+      z-index: 2;
+    }
+    .px-note {
+      position: absolute;
+      top: 1px;
+      right: 1px;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* Right-side Legend Rail */
+    .leg-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .leg-logged { font-size: 11px; font-weight: 700; color: var(--text); }
+    .leg-streak {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 1.5px 5.5px;
+      border-radius: 999px;
+    }
+    .leg-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .leg-row {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 5px 6px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      text-align: left;
+      background: transparent;
+    }
+    .leg-row:hover { background: var(--muted); }
+    .leg-row.active {
+      background: var(--muted);
+      border-color: var(--accent);
+    }
+    .leg-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      border: 1px solid rgba(0,0,0,0.1);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .leg-swatch.hollow {
+      background: transparent;
+      border: 1.2px dashed var(--text-3);
+    }
+    .leg-info { min-width: 0; flex: 1; }
+    .leg-name {
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .leg-meta { font-size: 10px; color: var(--text-3); margin-top: 1px; }
+    .leg-foot {
+      flex-shrink: 0;
+      padding-top: 6px;
+      margin-top: 6px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .leg-microkey {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 9.5px;
+      color: var(--text-3);
+    }
+    .key-ring {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      box-shadow: 0 0 0 1.2px var(--text);
+      margin-right: 3px;
+      vertical-align: middle;
+    }
+
+    /* ============================================================
+       TAB 3: STATS, TRACKER MANAGEMENT & SETTINGS
+       ============================================================ */
+    .kpi-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .kpi-val {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.1;
+      margin: 2px 0;
+    }
+    .kpi-lbl { font-size: 10.5px; font-weight: 600; color: var(--text-2); }
+    .kpi-sub { font-size: 9.5px; color: var(--text-3); }
+
+    .hbar-row { margin-bottom: 9px; }
+    .hbar-row:last-child { margin-bottom: 0; }
+    .hbar-track {
+      height: 8px;
+      background: var(--muted);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      margin-top: 4px;
+    }
+    .hbar-seg { height: 100%; }
+
+    .mcols {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 3.5px;
+      height: 98px;
+      align-items: end;
+      padding-top: 8px;
+    }
+    .mcol {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 3px;
+    }
+    .mcol-track {
+      width: 100%;
+      max-width: 16px;
+      height: 70px;
+      background: var(--muted);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column-reverse;
+    }
+    .mcol-lbl { font-size: 9px; font-weight: 700; color: var(--text-3); }
+
+    .manage-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .manage-row:last-child { border-bottom: none; padding-bottom: 2px; }
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .setting-row:last-child { border-bottom: none; }
+
+    /* ============================================================
+       MODALS, SHEETS & TOAST
+       ============================================================ */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(23, 20, 17, 0.45);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px 20px 0 0;
+      padding: 14px 15px calc(20px + var(--safe-bottom));
+      box-shadow: var(--shadow-float);
+      animation: slideUp 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    @media (min-width: 560px) {
+      .modal-bg { align-items: center; padding: 16px; }
+      .modal-sheet { border-radius: 20px; padding: 18px; }
+    }
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .handle {
+      width: 34px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      margin: 0 auto 10px;
+    }
+    .sheet-title { font-family: var(--font-serif); font-size: 18px; font-weight: 600; margin: 0; }
+
+    .pal-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .pal-btn {
+      flex-shrink: 0;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: var(--muted);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-2);
+    }
+    .pal-dots { display: flex; gap: 2px; }
+    .pal-dots span { width: 10px; height: 10px; border-radius: 2.5px; }
+
+    .emoji-strip { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    .emoji-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--muted);
+      font-size: 17px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tier-ed {
+      background: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px;
+      margin-bottom: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .color-native {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 2px;
+      background: var(--card);
+    }
+    .hex-inp {
+      width: 90px !important;
+      padding: 6px 8px !important;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      text-transform: uppercase;
+    }
+
+    .switch {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      flex-shrink: 0;
+    }
+    .switch.on { background: var(--accent); }
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 2.5px;
+      left: 2.5px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: #FFF;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      transition: transform 0.16s ease;
+    }
+    .switch.on::after { transform: translateX(18px); }
+
+    .warn-box {
+      background: var(--amber-soft);
+      border: 1px solid rgba(201,138,46,0.3);
+      border-radius: 10px;
+      padding: 9px;
+      margin-top: 4px;
+      font-size: 12px;
+    }
+    .corr-box {
+      background: var(--sage-soft);
+      border: 1px solid rgba(107,143,113,0.24);
+      border-radius: 11px;
+      padding: 10px;
+      margin: 9px 0 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 10px);
+      transform: translateX(-50%);
+      z-index: 95;
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 14px;
+      border-radius: 13px;
+      box-shadow: var(--shadow-float);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      max-width: calc(100% - 24px);
+    }
+    .toast-undo { color: var(--amber); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <h1 class="app-title">Year at a Glance</h1>
+      <button class="btn btn-soft btn-xs" id="hdr-new-btn" type="button">+ New</button>
+    </header>
+
+    <main class="app-main scrollable" id="app-main"></main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-btn active" data-tab="today" type="button">
+        <span class="nav-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="4"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+          <span class="nav-badge-dot hidden" id="today-badge"></span>
+        </span>
+        <span>Today</span>
+      </button>
+      <button class="nav-btn" data-tab="years" type="button">
+        <span class="nav-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="5" height="5" rx="1"/>
+            <rect x="9.5" y="3" width="5" height="5" rx="1"/>
+            <rect x="16" y="3" width="5" height="5" rx="1"/>
+            <rect x="3" y="9.5" width="5" height="5" rx="1"/>
+            <rect x="9.5" y="9.5" width="5" height="5" rx="1"/>
+            <rect x="16" y="9.5" width="5" height="5" rx="1"/>
+            <rect x="3" y="16" width="5" height="5" rx="1"/>
+            <rect x="9.5" y="16" width="5" height="5" rx="1"/>
+            <rect x="16" y="16" width="5" height="5" rx="1"/>
+          </svg>
+        </span>
+        <span>Years</span>
+      </button>
+      <button class="nav-btn" data-tab="stats" type="button">
+        <span class="nav-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 20V10"/>
+            <path d="M10 20V4"/>
+            <path d="M16 20v-7"/>
+            <path d="M22 20H2"/>
+          </svg>
+        </span>
+        <span>Stats</span>
+      </button>
+    </nav>
+  </div>
+
+  <input type="file" id="import-input" accept=".json,application/json" class="hidden">
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ============================================================
+     CONSTANTS & PALETTES
+     ============================================================ */
+  const STORAGE_KEY = 'year_at_a_glance_v2';
+  const LEGACY_KEY = 'year_at_a_glance_v1';
+  const SCHEMA_VERSION = 2;
+  const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const MONTHS_INIT = ['J','F','M','A','M','J','J','A','S','O','N','D'];
+  const WD_SHORT = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const WD_INIT = ['S','M','T','W','T','F','S'];
+  const EMOJIS = ['🏃','😊','💧','📚','😴','🧘','🥗','💻','🎨','💰','💊','☀️'];
+
+  const PALETTES = [
+    { name: 'Soft Pastel', colors: ['#DDD5C7','#F2B8B0','#F2D3A0','#B8D8BA','#B2CBE6','#CFBCE0'] },
+    { name: 'Sunlit Earth', colors: ['#DDD5C7','#E6C3A5','#D98F66','#B8D8BA','#6B9E78','#8A7265'] },
+    { name: 'Ocean Mist', colors: ['#E2E7EB','#BDD5E2','#86B4CC','#5689A6','#36607C','#E6BEA9'] },
+    { name: 'High Contrast', colors: ['#E5E7EB','#FACC15','#FB923C','#22C55E','#3B82F6','#A855F7'] }
+  ];
+  const AUTO_COLORS = ['#B8D8BA','#6B9E78','#D98F66','#B2CBE6','#F2D3A0','#CFBCE0','#F2B8B0','#DDD5C7'];
+
+  /* ============================================================
+     STRICT LOCAL DATE HELPERS (NEVER toISOString().slice(0,10))
+     ============================================================ */
+  const pad2 = n => String(n).padStart(2, '0');
+  const toKey = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  const fromKey = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m - 1, d, 12, 0, 0); };
+  const todayKey = () => toKey(new Date());
+  const addDays = (k, n) => { const d = fromKey(k); d.setDate(d.getDate() + n); return toKey(d); };
+  const isLeap = y => (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+  const dim = (y, m) => new Date(y, m + 1, 0, 12, 0, 0).getDate();
+  const diy = y => isLeap(y) ? 366 : 365;
+
+  function fmtDateShort(k) {
+    const d = fromKey(k);
+    const cy = new Date().getFullYear();
+    const base = `${WD_SHORT[d.getDay()]}, ${MONTHS_SHORT[d.getMonth()]} ${d.getDate()}`;
+    return d.getFullYear() === cy ? base : `${base}, ${d.getFullYear()}`;
+  }
+  function fmtIsoDate(iso) {
+    if (!iso) return 'Never';
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return 'Unknown';
+    return `${MONTHS_SHORT[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+  }
+
+  /* ============================================================
+     UTILITIES
+     ============================================================ */
+  const uid = p => `${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,7)}`;
+  const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  const clone = o => JSON.parse(JSON.stringify(o));
+
+  function normHex(v, fb = '#DDD5C7') {
+    if (!v) return fb;
+    let s = String(v).trim();
+    if (!s.startsWith('#')) s = '#' + s;
+    if (/^#[0-9a-fA-F]{3}$/.test(s)) s = '#' + s[1]+s[1]+s[2]+s[2]+s[3]+s[3];
+    return /^#[0-9a-fA-F]{6}$/.test(s) ? s.toUpperCase() : fb;
+  }
+  function lum(hex) {
+    const h = normHex(hex).slice(1);
+    const c = i => {
+      const v = parseInt(h.slice(i, i + 2), 16) / 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    };
+    return 0.2126 * c(0) + 0.7152 * c(2) + 0.0722 * c(4);
+  }
+  const inkFor = hex => lum(hex) > 0.48 ? '#2D2620' : '#FFFDF9';
+
+  /* ============================================================
+     STATE & v1->v2 MIGRATION
+     ============================================================ */
+  function defaultState() {
+    return {
+      schemaVersion: SCHEMA_VERSION,
+      trackers: [],
+      entries: {},
+      settings: {
+        theme: 'system',
+        weekStartsOn: 1,
+        lastExportedAt: null,
+        yearViewMode: 'journal',
+        showGaps: false
+      }
+    };
+  }
+
+  function migrateData(raw) {
+    const base = defaultState();
+    if (!raw || typeof raw !== 'object') return base;
+    const trackers = Array.isArray(raw.trackers) ? raw.trackers.map(t => ({
+      id: t.id || uid('trk'),
+      name: String(t.name || 'Tracker'),
+      emoji: String(t.emoji || '✨'),
+      prompt: String(t.prompt || ''),
+      archived: !!t.archived,
+      splitMode: !!(t.splitMode ?? t.splitEnabled),
+      tiers: Array.isArray(t.tiers) ? t.tiers.map(ti => ({
+        id: ti.id || uid('tier'),
+        name: String(ti.name ?? ti.label ?? 'Tier'),
+        color: normHex(ti.color),
+        streakRole: ['active','neutral','break'].includes(ti.streakRole) ? ti.streakRole : 'active'
+      })) : []
+    })) : [];
+    const rs = raw.settings || {};
+    return {
+      schemaVersion: SCHEMA_VERSION,
+      trackers,
+      entries: raw.entries && typeof raw.entries === 'object' ? raw.entries : {},
+      settings: {
+        theme: ['system','light','dark'].includes(rs.theme) ? rs.theme : 'system',
+        weekStartsOn: rs.weekStartsOn === 0 ? 0 : 1,
+        lastExportedAt: rs.lastExportedAt || null,
+        yearViewMode: (rs.yearViewMode === 'weekday' || rs.defaultGridLayout === 'heatmap') ? 'weekday' : 'journal',
+        showGaps: !!(rs.showGaps ?? rs.highlightGaps)
+      }
+    };
+  }
+
+  function loadState() {
+    try {
+      const s2 = localStorage.getItem(STORAGE_KEY);
+      if (s2) return migrateData(JSON.parse(s2));
+      const s1 = localStorage.getItem(LEGACY_KEY);
+      if (s1) {
+        const m = migrateData(JSON.parse(s1));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(m));
+        return m;
+      }
+    } catch {}
+    return defaultState();
+  }
+
+  let state = loadState();
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    catch { toast('Storage full — export a backup'); }
+  }
+
+  // Transient UI state
+  const ui = {
+    tab: 'today',
+    todayRef: todayKey(),
+    selectedDate: todayKey(),
+    expandedMap: {},      // trackerId -> boolean (for current selectedDate)
+    expandedNotes: {},    // trackerId -> boolean
+    justPicked: null,     // { trackerId, tierId }
+    collapseTimer: null,
+    catchupDismissed: false,
+    arrangeMode: false,
+    yearTrackerId: null,
+    selectedYear: new Date().getFullYear(),
+    yearsMenuOpen: false,
+    focusFilter: null,    // null | tierId | '__BLANK__'
+    statsTrackerId: null,
+    corrTrackerId: '',
+    resetStep: 0,
+    toastTimer: null,
+    undoSnap: null,
+    undoExpanded: null
+  };
+
+  /* ============================================================
+     THEME, PERSISTENCE & MIDNIGHT ROLLOVER
+     ============================================================ */
+  const sysDark = window.matchMedia('(prefers-color-scheme: dark)');
+  function applyTheme() {
+    const mode = state.settings.theme || 'system';
+    const dark = mode === 'dark' || (mode === 'system' && sysDark.matches);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    document.getElementById('theme-color-meta')?.setAttribute('content', dark ? '#171411' : '#F7F3EB');
+    document.getElementById('apple-status-meta')?.setAttribute('content', dark ? 'black-translucent' : 'default');
+  }
+  sysDark.addEventListener?.('change', () => { if (state.settings.theme === 'system') applyTheme(); });
+  try { navigator.storage?.persist?.(); } catch {}
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      const nt = todayKey();
+      if (nt !== ui.todayRef) {
+        if (ui.selectedDate === ui.todayRef) {
+          ui.selectedDate = nt;
+          ui.expandedMap = {};
+          ui.expandedNotes = {};
+        }
+        ui.todayRef = nt;
+        ui.catchupDismissed = false;
+        render();
+      }
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (ui.yearsMenuOpen) { ui.yearsMenuOpen = false; render(); return; }
+      if (document.getElementById('modal-root').innerHTML) { closeModal(); render(); }
+    }
+  });
+
+  /* ============================================================
+     TOAST & UNDO
+     ============================================================ */
+  function toast(msg, undoSnap = null) {
+    if (ui.toastTimer) clearTimeout(ui.toastTimer);
+    ui.undoSnap = undoSnap;
+    const root = document.getElementById('toast-root');
+    root.innerHTML = `<div class="toast" role="status"><span>${esc(msg)}</span>${undoSnap ? `<button class="toast-undo" id="t-undo" type="button">Undo</button>` : ''}</div>`;
+    if (undoSnap) {
+      document.getElementById('t-undo').onclick = () => {
+        if (ui.undoSnap) {
+          state = ui.undoSnap;
+          ui.undoSnap = null;
+          save();
+          applyTheme();
+          render();
+        }
+        root.innerHTML = '';
+        clearTimeout(ui.toastTimer);
+      };
+    }
+    ui.toastTimer = setTimeout(() => { root.innerHTML = ''; ui.undoSnap = null; }, 4000);
+  }
+
+  /* ============================================================
+     DATA ACCESS & STREAK HELPERS
+     ============================================================ */
+  const activeTrackers = () => state.trackers.filter(t => !t.archived);
+  const archivedTrackers = () => state.trackers.filter(t => t.archived);
+  const getTrk = id => state.trackers.find(t => t.id === id) || null;
+  const getEntry = (tid, dk) => state.entries[tid]?.[dk] || null;
+
+  function setEntry(tid, dk, tierIds, note) {
+    if (!state.entries[tid]) state.entries[tid] = {};
+    const t = (tierIds || []).filter(Boolean);
+    const n = String(note || '').trim();
+    if (t.length === 0 && !n) delete state.entries[tid][dk];
+    else state.entries[tid][dk] = { tierIds: t, note: n };
+    save();
+  }
+
+  function isLogged(tid, dk) {
+    return (getEntry(tid, dk)?.tierIds?.length || 0) > 0;
+  }
+
+  function dayRole(trk, dk) {
+    const e = getEntry(trk.id, dk);
+    if (!e?.tierIds?.length) return 'empty';
+    const ts = e.tierIds.map(id => trk.tiers.find(x => x.id === id)).filter(Boolean);
+    if (!ts.length) return 'empty';
+    if (ts.some(x => x.streakRole === 'active')) return 'active';
+    if (ts.some(x => x.streakRole === 'neutral')) return 'neutral';
+    return 'break';
+  }
+
+  function streaks(trk) {
+    const tKey = todayKey();
+    const tRole = dayRole(trk, tKey);
+    let current = 0;
+    if (tRole !== 'break') {
+      let c = tRole === 'empty' ? addDays(tKey, -1) : tKey;
+      for (let g = 0; g < 3650; g++) {
+        const r = dayRole(trk, c);
+        if (r === 'active') current++;
+        else if (r === 'neutral') { /* freeze holds */ }
+        else break;
+        c = addDays(c, -1);
+      }
+    }
+    const map = state.entries[trk.id] || {};
+    const keys = Object.keys(map).filter(k => map[k]?.tierIds?.length).sort();
+    let longest = 0;
+    if (keys.length) {
+      let run = 0, c = keys[0], end = keys[keys.length - 1];
+      for (let g = 0; g < 4000 && c <= end; g++) {
+        const r = dayRole(trk, c);
+        if (r === 'active') { run++; if (run > longest) longest = run; }
+        else if (r !== 'neutral') run = 0;
+        c = addDays(c, 1);
+      }
+    }
+    return { current, longest };
+  }
+
+  function elapsedInYear(y) {
+    const tk = todayKey(), cy = +tk.slice(0,4);
+    if (y < cy) return diy(y);
+    if (y > cy) return 0;
+    return Math.floor((fromKey(tk) - new Date(y,0,1,12,0,0)) / 86400000) + 1;
+  }
+  function elapsedInMonth(y, m) {
+    const tk = todayKey(), cy = +tk.slice(0,4), cm = +tk.slice(5,7)-1, cd = +tk.slice(8,10);
+    if (y < cy || (y === cy && m < cm)) return dim(y, m);
+    if (y > cy || (y === cy && m > cm)) return 0;
+    return cd;
+  }
+
+  function catchUpInfo() {
+    const act = activeTrackers();
+    if (!act.length) return { count: 0, latestMissed: null };
+    const tk = todayKey();
+    const startOn = state.settings.weekStartsOn ?? 1;
+    const dow = (fromKey(tk).getDay() - startOn + 7) % 7;
+    const daysBack = Math.max(1, dow); // at least check yesterday
+    const missedDates = [];
+    for (let i = 1; i <= daysBack; i++) {
+      const dk = addDays(tk, -i);
+      const anyStarted = act.some(t => Object.keys(state.entries[t.id] || {}).length > 0);
+      if (!anyStarted) continue;
+      if (act.some(t => !isLogged(t.id, dk))) missedDates.push(dk);
+    }
+    return { count: missedDates.length, latestMissed: missedDates[0] || null };
+  }
+
+  function addExerciseExample() {
+    const trk = {
+      id: uid('trk'),
+      name: 'Exercise',
+      emoji: '🏃',
+      prompt: 'Any intentional movement',
+      archived: false,
+      splitMode: false,
+      tiers: [
+        { id: uid('tier'), name: 'None', color: '#DDD5C7', streakRole: 'break' },
+        { id: uid('tier'), name: 'Walk / min activities', color: '#B8D8BA', streakRole: 'active' },
+        { id: uid('tier'), name: 'Gym', color: '#6B9E78', streakRole: 'active' },
+        { id: uid('tier'), name: 'Other sport', color: '#D98F66', streakRole: 'active' }
+      ]
+    };
+    state.trackers.push(trk);
+    save();
+    ui.yearTrackerId = trk.id;
+    ui.statsTrackerId = trk.id;
+    toast('Added Exercise tracker');
+    render();
+  }
+
+  /* ============================================================
+     RENDER DISPATCH
+     ============================================================ */
+  let yearRO = null;
+  function detachYearRO() {
+    if (yearRO) { yearRO.disconnect(); yearRO = null; }
+  }
+
+  function render() {
+    detachYearRO();
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === ui.tab));
+    const cu = catchUpInfo();
+    document.getElementById('today-badge').classList.toggle('hidden', cu.count === 0);
+
+    const main = document.getElementById('app-main');
+    if (ui.tab === 'years' && state.trackers.length > 0) {
+      main.className = 'app-main locked';
+      renderYears(main);
+    } else {
+      main.className = 'app-main scrollable';
+      if (ui.tab === 'today') renderToday(main, cu);
+      else if (ui.tab === 'years') { main.innerHTML = emptyStateHtml(); bindEmptyState(); }
+      else renderStats(main);
+    }
+  }
+
+  function emptyStateHtml() {
+    return `
+      <div class="card empty-card">
+        <div class="empty-pixels" aria-hidden="true">
+          <span style="background:#DDD5C7"></span><span style="background:#B8D8BA"></span>
+          <span style="background:#6B9E78"></span><span style="background:#D98F66"></span>
+          <span style="background:#B8D8BA"></span><span style="background:#D98F66"></span>
+          <span style="background:#DDD5C7"></span><span style="background:#6B9E78"></span>
+        </div>
+        <h2 class="section-title" style="font-size:20px;margin-bottom:6px">A calm year in pixels</h2>
+        <p class="muted" style="max-width:290px;margin:0 auto 18px">Track habits, moods, and movement with custom tiers and warm stationery colors.</p>
+        <div class="row-wrap" style="justify-content:center;gap:8px">
+          <button class="btn btn-primary" id="emp-example" type="button">Try with Exercise Example</button>
+          <button class="btn" id="emp-create" type="button">Create First Tracker</button>
+        </div>
+        <p class="tiny" style="margin-top:14px">Tip: You can add a Mood or Reading tracker anytime.</p>
+      </div>`;
+  }
+  function bindEmptyState() {
+    document.getElementById('emp-example')?.addEventListener('click', addExerciseExample);
+    document.getElementById('emp-create')?.addEventListener('click', () => openTrackerEditor(null));
+  }
+
+  /* ============================================================
+     TAB 1: TODAY (Auto-Collapsing Trackers)
+     ============================================================ */
+  function isCardExpanded(tid) {
+    if (ui.arrangeMode) return false;
+    if (ui.expandedMap[tid] !== undefined) return ui.expandedMap[tid];
+    return !isLogged(tid, ui.selectedDate); // logged => collapsed by default
+  }
+
+  function renderToday(main, cu) {
+    if (state.trackers.length === 0) {
+      main.innerHTML = emptyStateHtml();
+      bindEmptyState();
+      return;
+    }
+
+    const list = activeTrackers();
+    const tk = todayKey();
+    const onToday = ui.selectedDate === tk;
+    const doneCount = list.filter(t => isLogged(t.id, ui.selectedDate)).length;
+    const pct = list.length ? Math.round((doneCount / list.length) * 100) : 0;
+    const anyExpanded = list.some(t => isCardExpanded(t.id));
+
+    let html = `
+      <div class="date-bar">
+        <button class="date-arrow" id="td-prev" type="button" aria-label="Previous day">‹</button>
+        <div class="date-center-btn">
+          <span class="tabular">${esc(fmtDateShort(ui.selectedDate))}</span>
+          ${onToday ? `<span class="chip chip-sage">Today</span>` : `<span class="chip chip-accent">Jump</span>`}
+          <input class="date-native-overlay" type="date" id="td-picker" value="${ui.selectedDate}" aria-label="Pick date">
+        </div>
+        <button class="date-arrow" id="td-next" type="button" aria-label="Next day">›</button>
+      </div>
+      ${!onToday ? `<div style="text-align:center;margin-bottom:8px"><button class="btn btn-soft btn-xs" id="td-jump-today" type="button">Jump to Today</button></div>` : ''}
+      ${(!ui.catchupDismissed && cu.count > 0 && onToday) ? `
+        <div class="catchup-pill">
+          <button class="catchup-jump" id="cu-jump" type="button">${cu.count} unfilled day${cu.count === 1 ? '' : 's'} earlier this week — Catch up</button>
+          <button class="btn-icon btn-icon-sm" id="cu-dismiss" type="button" aria-label="Dismiss">✕</button>
+        </div>` : ''}
+      <div class="progress-strip">
+        <span class="tiny tabular" style="font-weight:700;color:var(--text-2);white-space:nowrap">${doneCount} / ${list.length} logged</span>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        ${!ui.arrangeMode ? `<button class="btn btn-xs" id="td-toggle-all" type="button">${anyExpanded ? 'Collapse filled' : 'Expand all'}</button>` : ''}
+        <button class="btn btn-xs ${ui.arrangeMode ? 'btn-soft' : ''}" id="td-arrange" type="button">${ui.arrangeMode ? 'Done' : 'Arrange'}</button>
+      </div>
+    `;
+
+    if (list.length === 0) {
+      html += `<div class="card empty-card"><p class="muted">All trackers are archived. Restore one in Stats.</p></div>`;
+    }
+
+    list.forEach((trk, idx) => {
+      const entry = getEntry(trk.id, ui.selectedDate) || { tierIds: [], note: '' };
+      const logged = entry.tierIds.length > 0;
+      const expanded = isCardExpanded(trk.id);
+      const selTiers = entry.tierIds.map(id => trk.tiers.find(x => x.id === id)).filter(Boolean);
+
+      if (ui.arrangeMode) {
+        html += `
+          <div class="tcard">
+            <div class="tcard-summary">
+              <div class="tcard-summary-left">
+                <span style="font-size:18px">${esc(trk.emoji)}</span>
+                <span class="tcard-summary-name">${esc(trk.name)}</span>
+              </div>
+              <div class="row" style="gap:2px">
+                <button class="btn-icon btn-icon-sm" data-arr-move="-1" data-tid="${trk.id}" ${idx === 0 ? 'disabled' : ''} type="button">↑</button>
+                <button class="btn-icon btn-icon-sm" data-arr-move="1" data-tid="${trk.id}" ${idx === list.length - 1 ? 'disabled' : ''} type="button">↓</button>
+              </div>
+            </div>
+          </div>`;
+        return;
+      }
+
+      // Summary pill for collapsed state
+      let pillHtml = '';
+      if (selTiers.length === 1) {
+        const t = selTiers[0];
+        pillHtml = `<span class="summary-tier-pill" style="background:${t.color};color:${inkFor(t.color)}">${esc(t.name)}</span>`;
+      } else if (selTiers.length >= 2) {
+        const [a, b] = selTiers;
+        pillHtml = `<span class="summary-tier-pill" style="background:var(--muted);color:var(--text)"><span class="split-mini-swatch" style="background:linear-gradient(135deg,${a.color} 50%,${b.color} 50%)"></span><span>${esc(a.name)} / ${esc(b.name)}</span></span>`;
+      }
+
+      const noteOpen = !!ui.expandedNotes[trk.id];
+      const tierBtns = trk.tiers.map(t => {
+        const sel = entry.tierIds.includes(t.id);
+        const jp = ui.justPicked && ui.justPicked.trackerId === trk.id && ui.justPicked.tierId === t.id;
+        return `<button class="tier-pill ${sel ? 'selected' : (logged ? 'dimmed' : '')} ${jp ? 'just-picked' : ''}" type="button" data-pick-tid="${trk.id}" data-pick-tier="${t.id}" style="background:${t.color};color:${inkFor(t.color)}">${sel ? '✓ ' : ''}${esc(t.name)}</button>`;
+      }).join('');
+
+      html += `
+        <div class="tcard ${expanded ? '' : 'collapsed'}" data-tcard="${trk.id}">
+          ${!expanded ? `
+            <button class="tcard-summary" type="button" data-expand="${trk.id}">
+              <div class="tcard-summary-left">
+                <span class="check-circle"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
+                <span style="font-size:16px">${esc(trk.emoji)}</span>
+                <span class="tcard-summary-name">${esc(trk.name)}</span>
+                ${entry.note ? `<span class="tiny" title="Has note">•</span>` : ''}
+              </div>
+              <div class="tcard-summary-right">
+                ${pillHtml}
+                <span class="tiny" style="font-size:13px">⌄</span>
+              </div>
+            </button>
+          ` : ''}
+          <div class="tcard-body-wrap">
+            <div class="tcard-body-inner">
+              <div class="tcard-body">
+                <div class="tcard-head">
+                  <div class="row" style="align-items:flex-start;gap:8px;min-width:0">
+                    <span style="font-size:20px;line-height:1.15">${esc(trk.emoji)}</span>
+                    <div style="min-width:0">
+                      <div class="row-wrap" style="gap:5px">
+                        <span class="tcard-name">${esc(trk.name)}</span>
+                        ${trk.splitMode ? `<span class="chip">Split</span>` : ''}
+                      </div>
+                      ${trk.prompt ? `<div class="tcard-prompt">${esc(trk.prompt)}</div>` : ''}
+                    </div>
+                  </div>
+                  ${logged ? `<button class="btn btn-xs btn-sage" type="button" data-collapse="${trk.id}">Done ⌃</button>` : ''}
+                </div>
+
+                ${trk.splitMode && entry.tierIds.length === 1 ? `<div class="tiny" style="margin-bottom:6px;color:var(--accent)">Pick a 2nd tier or tap Done</div>` : ''}
+                <div class="tier-pills">${tierBtns}</div>
+
+                ${noteOpen ? `
+                  <div class="note-edit-box">
+                    <input class="field-input" type="text" data-note-inp="${trk.id}" value="${esc(entry.note || '')}" placeholder="Short note for this day...">
+                    <div class="row-between" style="margin-top:6px">
+                      <button class="btn btn-xs btn-danger" type="button" data-note-clear="${trk.id}">Clear</button>
+                      <button class="btn btn-xs btn-soft" type="button" data-note-close="${trk.id}">Save</button>
+                    </div>
+                  </div>
+                ` : `
+                  <button class="note-bar" type="button" data-note-open="${trk.id}">
+                    <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${entry.note ? `• ${esc(entry.note)}` : '+ Note'}</span>
+                    <span class="tiny">${entry.note ? 'Edit' : ''}</span>
+                  </button>
+                `}
+              </div>
+            </div>
+          </div>
+        </div>`;
+    });
+
+    html += `<div style="text-align:center;margin-top:10px"><button class="btn btn-sm" id="td-new-trk" type="button">+ New Tracker</button></div>`;
+    main.innerHTML = html;
+
+    // Event bindings
+    const changeDate = dk => { ui.selectedDate = dk; ui.expandedMap = {}; ui.expandedNotes = {}; render(); };
+    document.getElementById('td-prev').onclick = () => changeDate(addDays(ui.selectedDate, -1));
+    document.getElementById('td-next').onclick = () => changeDate(addDays(ui.selectedDate, 1));
+    document.getElementById('td-picker').onchange = e => { if (e.target.value) changeDate(e.target.value); };
+    document.getElementById('td-jump-today')?.addEventListener('click', () => changeDate(tk));
+    document.getElementById('cu-jump')?.addEventListener('click', () => { if (cu.latestMissed) changeDate(cu.latestMissed); });
+    document.getElementById('cu-dismiss')?.addEventListener('click', () => { ui.catchupDismissed = true; render(); });
+    document.getElementById('td-arrange').onclick = () => { ui.arrangeMode = !ui.arrangeMode; render(); };
+    document.getElementById('td-new-trk').onclick = () => openTrackerEditor(null);
+
+    document.getElementById('td-toggle-all')?.addEventListener('click', () => {
+      if (anyExpanded) list.forEach(t => { if (isLogged(t.id, ui.selectedDate)) ui.expandedMap[t.id] = false; });
+      else list.forEach(t => { ui.expandedMap[t.id] = true; });
+      render();
+    });
+
+    main.querySelectorAll('[data-arr-move]').forEach(b => {
+      b.onclick = () => reorderTracker(b.dataset.tid, +b.dataset.arrMove, false);
+    });
+    main.querySelectorAll('[data-expand]').forEach(b => {
+      b.onclick = () => { ui.expandedMap[b.dataset.expand] = true; render(); };
+    });
+    main.querySelectorAll('[data-collapse]').forEach(b => {
+      b.onclick = () => { ui.expandedMap[b.dataset.collapse] = false; render(); };
+    });
+
+    main.querySelectorAll('[data-pick-tid]').forEach(b => {
+      b.onclick = () => handleTodayTierTap(b.dataset.pickTid, b.dataset.pickTier);
+    });
+
+    main.querySelectorAll('[data-note-open]').forEach(b => {
+      b.onclick = () => {
+        ui.expandedNotes[b.dataset.noteOpen] = true;
+        render();
+        main.querySelector(`[data-note-inp="${b.dataset.noteOpen}"]`)?.focus();
+      };
+    });
+    main.querySelectorAll('[data-note-inp]').forEach(inp => {
+      inp.oninput = () => {
+        const cur = getEntry(inp.dataset.noteInp, ui.selectedDate) || { tierIds: [], note: '' };
+        setEntry(inp.dataset.noteInp, ui.selectedDate, cur.tierIds, inp.value);
+      };
+    });
+    main.querySelectorAll('[data-note-close]').forEach(b => {
+      b.onclick = () => { delete ui.expandedNotes[b.dataset.noteClose]; render(); };
+    });
+    main.querySelectorAll('[data-note-clear]').forEach(b => {
+      b.onclick = () => {
+        const id = b.dataset.noteClear;
+        const cur = getEntry(id, ui.selectedDate);
+        if (cur?.note) {
+          const snap = clone(state);
+          setEntry(id, ui.selectedDate, cur.tierIds, '');
+          toast('Note cleared', snap);
+        }
+        delete ui.expandedNotes[id];
+        render();
+      };
+    });
+  }
+
+  function handleTodayTierTap(tid, tierId) {
+    const trk = getTrk(tid);
+    if (!trk) return;
+    const dk = ui.selectedDate;
+    const cur = getEntry(tid, dk) || { tierIds: [], note: '' };
+    let next = [...cur.tierIds];
+    let shouldAutoCollapse = false;
+    let clearedSnap = null;
+
+    if (ui.collapseTimer) { clearTimeout(ui.collapseTimer); ui.collapseTimer = null; }
+
+    if (trk.splitMode) {
+      if (next.includes(tierId)) {
+        clearedSnap = clone(state);
+        next = next.filter(x => x !== tierId);
+      } else {
+        if (next.length >= 2) next.shift();
+        next.push(tierId);
+        if (next.length === 2) shouldAutoCollapse = true;
+      }
+    } else {
+      if (next.length === 1 && next[0] === tierId) {
+        clearedSnap = clone(state);
+        next = [];
+      } else {
+        next = [tierId];
+        shouldAutoCollapse = true;
+      }
+    }
+
+    setEntry(tid, dk, next, cur.note);
+    if (next.length === 0) ui.expandedMap[tid] = true;
+    if (clearedSnap) toast(next.length === 0 ? 'Day cleared' : 'Tier removed', clearedSnap);
+
+    if (shouldAutoCollapse) {
+      ui.justPicked = { trackerId: tid, tierId };
+      ui.expandedMap[tid] = true;
+      render();
+      ui.collapseTimer = setTimeout(() => {
+        ui.justPicked = null;
+        ui.expandedMap[tid] = false;
+        if (ui.tab === 'today' && ui.selectedDate === dk) render();
+      }, 230);
+    } else {
+      ui.justPicked = null;
+      render();
+    }
+  }
+
+  function reorderTracker(tid, delta, includeArchived) {
+    const subset = includeArchived ? state.trackers : activeTrackers();
+    const pos = subset.findIndex(t => t.id === tid);
+    const tgt = pos + delta;
+    if (pos < 0 || tgt < 0 || tgt >= subset.length) return;
+    const aIdx = state.trackers.findIndex(t => t.id === subset[pos].id);
+    const bIdx = state.trackers.findIndex(t => t.id === subset[tgt].id);
+    [state.trackers[aIdx], state.trackers[bIdx]] = [state.trackers[bIdx], state.trackers[aIdx]];
+    save();
+    render();
+  }
+
+  /* ============================================================
+     TAB 2: YEARS (SINGLE TRACKER, ZERO SCROLL, RIGHT-SIDE LEGEND)
+     ============================================================ */
+  function renderYears(main) {
+    const act = activeTrackers();
+    const arch = archivedTrackers();
+    if (!ui.yearTrackerId || !getTrk(ui.yearTrackerId)) {
+      ui.yearTrackerId = (act[0] || arch[0])?.id || null;
+    }
+    const trk = getTrk(ui.yearTrackerId);
+    if (!trk) { main.innerHTML = emptyStateHtml(); bindEmptyState(); return; }
+
+    const yr = ui.selectedYear;
+    const tk = todayKey();
+    const mode = state.settings.yearViewMode || 'journal';
+    const map = state.entries[trk.id] || {};
+    const totalY = diy(yr);
+    const elapsedY = elapsedInYear(yr);
+
+    let loggedY = 0;
+    const tCounts = {};
+    trk.tiers.forEach(t => tCounts[t.id] = 0);
+    Object.keys(map).forEach(dk => {
+      if (!dk.startsWith(`${yr}-`)) return;
+      const e = map[dk];
+      if (e?.tierIds?.length) {
+        loggedY++;
+        e.tierIds.forEach(id => { if (tCounts[id] !== undefined) tCounts[id]++; });
+      }
+    });
+    const blankElapsed = Math.max(0, elapsedY - loggedY);
+    const { current: curStreak } = streaks(trk);
+    const canCycle = act.length > 1;
+
+    // Dropdown menu items
+    const ddHtml = ui.yearsMenuOpen ? `
+      <div class="years-dropdown" id="yr-dropdown">
+        ${act.map(t => `
+          <button class="dd-item ${t.id === trk.id ? 'active' : ''}" type="button" data-dd-tid="${t.id}">
+            <span class="row" style="min-width:0;overflow:hidden">
+              <span>${esc(t.emoji)}</span>
+              <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.name)}</span>
+            </span>
+            <span class="row" style="flex-shrink:0">
+              <span class="mini-dots">${t.tiers.slice(0,5).map(ti => `<span style="background:${ti.color}"></span>`).join('')}</span>
+              ${t.id === trk.id ? `<span style="color:var(--accent)">✓</span>` : ''}
+            </span>
+          </button>`).join('')}
+        ${arch.length ? `<div class="dd-divider">Archived</div>` + arch.map(t => `
+          <button class="dd-item ${t.id === trk.id ? 'active' : ''}" type="button" data-dd-tid="${t.id}" style="color:var(--text-2)">
+            <span class="row" style="min-width:0;overflow:hidden"><span>${esc(t.emoji)}</span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.name)}</span></span>
+            ${t.id === trk.id ? `<span style="color:var(--accent)">✓</span>` : ''}
+          </button>`).join('') : ''}
+      </div>` : '';
+
+    // Right-side Legend Rail
+    const legRows = trk.tiers.map(t => {
+      const c = tCounts[t.id] || 0;
+      const pct = loggedY > 0 ? Math.round((c / loggedY) * 100) : 0;
+      const active = ui.focusFilter === t.id;
+      return `
+        <button class="leg-row ${active ? 'active' : ''}" type="button" data-focus="${t.id}">
+          <span class="leg-swatch" style="background:${t.color}"></span>
+          <span class="leg-info">
+            <span class="leg-name">${esc(t.name)}</span>
+            <span class="leg-meta tabular">${c} · ${pct}%</span>
+          </span>
+        </button>`;
+    }).join('');
+
+    main.innerHTML = `
+      <div class="years-shell">
+        <div class="years-switcher">
+          <button class="date-arrow" id="yr-trk-prev" type="button" ${canCycle ? '' : 'disabled'} aria-label="Previous tracker">‹</button>
+          <button class="years-title-btn" id="yr-trk-btn" type="button">
+            <span>${esc(trk.emoji)}</span>
+            <span class="years-title-text">${esc(trk.name)}</span>
+            <span class="tiny" style="font-size:12px">▾</span>
+          </button>
+          <button class="date-arrow" id="yr-trk-next" type="button" ${canCycle ? '' : 'disabled'} aria-label="Next tracker">›</button>
+          ${ddHtml}
+        </div>
+
+        <div class="years-controls">
+          <div class="yr-step">
+            <button class="btn-icon btn-icon-sm" style="width:24px;height:24px" id="yr-prev" type="button">‹</button>
+            <span class="yr-step-val tabular">${yr}</span>
+            <button class="btn-icon btn-icon-sm" style="width:24px;height:24px" id="yr-next" type="button">›</button>
+          </div>
+          <div class="segmented">
+            <button type="button" data-ymode="journal" class="${mode === 'journal' ? 'active' : ''}">12×31</button>
+            <button type="button" data-ymode="weekday" class="${mode === 'weekday' ? 'active' : ''}">Wk</button>
+          </div>
+          <button class="btn btn-xs ${state.settings.showGaps ? 'btn-amber' : ''}" id="yr-gaps" type="button">Gaps</button>
+          <button class="btn btn-xs" id="yr-png" type="button" title="Export PNG">PNG</button>
+        </div>
+
+        <div class="year-card">
+          <div class="year-grid-pane" id="year-grid-pane"></div>
+          <aside class="year-legend-pane">
+            <div class="leg-summary">
+              <span class="leg-logged tabular">${loggedY} / ${totalY}</span>
+              <span class="leg-streak tabular" title="Current streak">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.5 4.2-2.2 6.5-2.2 9.5a3.5 3.5 0 007 0c0-1.4-.6-2.8-1.4-3.8C17.8 9.2 19 11.7 19 14.5a7 7 0 11-14 0C5 9.8 8.8 6.5 12 2z"/></svg>
+                ${curStreak}
+              </span>
+            </div>
+            <div class="leg-list">
+              ${legRows}
+              <button class="leg-row ${ui.focusFilter === '__BLANK__' ? 'active' : ''}" type="button" data-focus="__BLANK__">
+                <span class="leg-swatch hollow"></span>
+                <span class="leg-info">
+                  <span class="leg-name">Blank</span>
+                  <span class="leg-meta tabular">${blankElapsed} elapsed</span>
+                </span>
+              </button>
+            </div>
+            <div class="leg-foot">
+              ${ui.focusFilter ? `<button class="btn btn-xs btn-soft" id="yr-reset-focus" type="button" style="width:100%">Reset filter</button>` : ''}
+              <div class="leg-microkey">
+                <span>• note</span>
+                <span><i class="key-ring"></i>today</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    `;
+
+    // Build & fit the grid to exact pane dimensions
+    const pane = document.getElementById('year-grid-pane');
+    const drawGrid = () => fitYearGrid(pane, trk, yr, tk, mode);
+    drawGrid();
+
+    if (typeof ResizeObserver !== 'undefined') {
+      yearRO = new ResizeObserver(() => drawGrid());
+      yearRO.observe(pane);
+    }
+
+    // Bindings
+    const cycle = d => {
+      if (!canCycle) return;
+      const idx = act.findIndex(t => t.id === trk.id);
+      const next = (idx === -1 ? 0 : (idx + d + act.length) % act.length);
+      ui.yearTrackerId = act[next].id;
+      ui.focusFilter = null;
+      ui.yearsMenuOpen = false;
+      render();
+    };
+    document.getElementById('yr-trk-prev').onclick = () => cycle(-1);
+    document.getElementById('yr-trk-next').onclick = () => cycle(1);
+    document.getElementById('yr-trk-btn').onclick = e => {
+      e.stopPropagation();
+      ui.yearsMenuOpen = !ui.yearsMenuOpen;
+      render();
+    };
+    if (ui.yearsMenuOpen) {
+      setTimeout(() => {
+        const closeOnOut = ev => {
+          const dd = document.getElementById('yr-dropdown');
+          if (dd && !dd.contains(ev.target) && ev.target.id !== 'yr-trk-btn') {
+            ui.yearsMenuOpen = false;
+            document.removeEventListener('click', closeOnOut);
+            render();
+          }
+        };
+        document.addEventListener('click', closeOnOut);
+      }, 0);
+    }
+    main.querySelectorAll('[data-dd-tid]').forEach(b => {
+      b.onclick = () => {
+        ui.yearTrackerId = b.dataset.ddTid;
+        ui.focusFilter = null;
+        ui.yearsMenuOpen = false;
+        render();
+      };
+    });
+    document.getElementById('yr-prev').onclick = () => { ui.selectedYear--; render(); };
+    document.getElementById('yr-next').onclick = () => { ui.selectedYear++; render(); };
+    main.querySelectorAll('[data-ymode]').forEach(b => {
+      b.onclick = () => {
+        state.settings.yearViewMode = b.dataset.ymode;
+        save();
+        render();
+      };
+    });
+    document.getElementById('yr-gaps').onclick = () => {
+      state.settings.showGaps = !state.settings.showGaps;
+      save();
+      render();
+    };
+    document.getElementById('yr-png').onclick = () => exportPNG(trk.id, yr);
+    main.querySelectorAll('[data-focus]').forEach(b => {
+      b.onclick = () => {
+        const f = b.dataset.focus;
+        ui.focusFilter = ui.focusFilter === f ? null : f;
+        render();
+      };
+    });
+    document.getElementById('yr-reset-focus')?.addEventListener('click', () => {
+      ui.focusFilter = null;
+      render();
+    });
+  }
+
+  function pixelVisual(trk, dk, tk) {
+    const e = getEntry(trk.id, dk);
+    const has = !!(e?.tierIds?.length);
+    let bg = '', dot = '';
+    if (has) {
+      const ts = e.tierIds.map(id => trk.tiers.find(x => x.id === id)).filter(Boolean);
+      if (ts.length === 1) { bg = `background:${ts[0].color};`; dot = inkFor(ts[0].color); }
+      else if (ts.length >= 2) { bg = `background:linear-gradient(135deg,${ts[0].color} 50%,${ts[1].color} 50%);`; dot = inkFor(ts[0].color); }
+    }
+    const isGap = state.settings.showGaps && !has && dk < tk;
+    const isToday = dk === tk;
+    let dim = false;
+    if (ui.focusFilter === '__BLANK__') dim = has;
+    else if (ui.focusFilter) dim = !(e?.tierIds?.includes(ui.focusFilter));
+    return { bg, dot, hasNote: !!(e?.note), isGap, isToday, dim };
+  }
+
+  function fitYearGrid(pane, trk, yr, tk, mode) {
+    const pw = pane.clientWidth;
+    const ph = pane.clientHeight;
+    if (pw < 40 || ph < 40) return;
+
+    if (mode === 'journal') {
+      const railW = 14, headH = 12;
+      const gapX = pw < 210 ? 1.5 : 2;
+      const gapY = ph < 420 ? 1 : 1.5;
+      const cellW = Math.floor((pw - railW - gapX * 12) / 12);
+      const cellH = Math.floor((ph - headH - gapY * 31) / 31);
+      const cell = Math.max(5, Math.min(cellW, cellH, 16));
+      const g = cell >= 11 ? 2 : 1.5;
+
+      let html = `<div class="jgrid" style="grid-template-columns:${railW}px repeat(12,${cell}px);grid-template-rows:${headH}px repeat(31,${cell}px);gap:${g}px"><div></div>`;
+      MONTHS_INIT.forEach(m => html += `<div class="jgrid-mh">${m}</div>`);
+      for (let d = 1; d <= 31; d++) {
+        html += `<div class="jgrid-dn tabular">${d}</div>`;
+        for (let m = 0; m < 12; m++) {
+          if (d > dim(yr, m)) { html += `<div class="px invalid" style="width:${cell}px;height:${cell}px"></div>`; continue; }
+          const dk = `${yr}-${pad2(m+1)}-${pad2(d)}`;
+          const v = pixelVisual(trk, dk, tk);
+          html += `<button type="button" class="px ${v.isToday?'today':''} ${v.isGap?'gap':''} ${v.dim?'dimmed':''}" style="width:${cell}px;height:${cell}px;${v.bg}" data-dk="${dk}" aria-label="${dk}">${v.hasNote?`<span class="px-note" style="background:${v.dot||'var(--text-2)'}"></span>`:''}</button>`;
+        }
+      }
+      html += `</div>`;
+      pane.innerHTML = html;
+    } else {
+      // H1 (Jan-Jun) and H2 (Jul-Dec) side by side, 7 weekday columns x ~27 rows
+      const startOn = state.settings.weekStartsOn ?? 1;
+      const buildHalf = (mStart, mEnd) => {
+        const first = new Date(yr, mStart, 1, 12, 0, 0);
+        const last = new Date(yr, mEnd + 1, 0, 12, 0, 0);
+        const offset = (first.getDay() - startOn + 7) % 7;
+        const totalDays = Math.floor((last - first) / 86400000) + 1;
+        const rows = Math.ceil((offset + totalDays) / 7);
+        const monthLbl = new Array(rows).fill('');
+        for (let m = mStart; m <= mEnd; m++) {
+          const mf = new Date(yr, m, 1, 12, 0, 0);
+          const r = Math.floor((Math.floor((mf - first) / 86400000) + offset) / 7);
+          if (r < rows && !monthLbl[r]) monthLbl[r] = MONTHS_SHORT[m].slice(0,3);
+        }
+        return { first, offset, totalDays, rows, monthLbl };
+      };
+      const h1 = buildHalf(0, 5);
+      const h2 = buildHalf(6, 11);
+      const maxRows = Math.max(h1.rows, h2.rows);
+      const lblW = 19, halfGap = 8, headH = 12, g = 1.5;
+      const cellW = Math.floor((pw - halfGap - lblW * 2 - g * 14) / 14);
+      const cellH = Math.floor((ph - headH - g * maxRows) / maxRows);
+      const cell = Math.max(5, Math.min(cellW, cellH, 16));
+
+      const renderHalf = h => {
+        let s = `<div class="wk-half-grid" style="grid-template-columns:${lblW}px repeat(7,${cell}px);grid-template-rows:${headH}px repeat(${h.rows},${cell}px);gap:${g}px"><div></div>`;
+        for (let c = 0; c < 7; c++) s += `<div class="jgrid-mh">${WD_INIT[(startOn + c) % 7]}</div>`;
+        for (let r = 0; r < h.rows; r++) {
+          s += `<div class="wk-ml">${h.monthLbl[r]}</div>`;
+          for (let c = 0; c < 7; c++) {
+            const di = r * 7 + c - h.offset;
+            if (di < 0 || di >= h.totalDays) { s += `<div class="px invalid" style="width:${cell}px;height:${cell}px"></div>`; continue; }
+            const dt = new Date(h.first.getFullYear(), h.first.getMonth(), h.first.getDate() + di, 12, 0, 0);
+            const dk = toKey(dt);
+            const v = pixelVisual(trk, dk, tk);
+            s += `<button type="button" class="px ${v.isToday?'today':''} ${v.isGap?'gap':''} ${v.dim?'dimmed':''}" style="width:${cell}px;height:${cell}px;${v.bg}" data-dk="${dk}" aria-label="${dk}">${v.hasNote?`<span class="px-note" style="background:${v.dot||'var(--text-2)'}"></span>`:''}</button>`;
+          }
+        }
+        return s + `</div>`;
+      };
+      pane.innerHTML = `<div class="wk-halves" style="gap:${halfGap}px">${renderHalf(h1)}${renderHalf(h2)}</div>`;
+    }
+
+    // Closest-cell tap helper (effortless touch targeting on small squares)
+    pane.onclick = e => {
+      const direct = e.target.closest?.('[data-dk]');
+      if (direct) { openPixelSheet(trk.id, direct.dataset.dk); return; }
+      const cells = pane.querySelectorAll('[data-dk]');
+      let best = null, bestD = 24;
+      cells.forEach(el => {
+        const r = el.getBoundingClientRect();
+        const d = Math.hypot(e.clientX - (r.left + r.width/2), e.clientY - (r.top + r.height/2));
+        if (d < bestD) { bestD = d; best = el; }
+      });
+      if (best) openPixelSheet(trk.id, best.dataset.dk);
+    };
+  }
+
+  /* ============================================================
+     TAB 3: STATS, TRACKER MANAGEMENT & SETTINGS
+     ============================================================ */
+  function renderStats(main) {
+    if (state.trackers.length === 0) {
+      main.innerHTML = emptyStateHtml() + settingsHtml();
+      bindEmptyState();
+      bindSettings();
+      return;
+    }
+    if (!ui.statsTrackerId || !getTrk(ui.statsTrackerId)) ui.statsTrackerId = state.trackers[0].id;
+    const trk = getTrk(ui.statsTrackerId);
+    const yr = ui.selectedYear;
+    const map = state.entries[trk.id] || {};
+    const yKeys = Object.keys(map).filter(k => k.startsWith(`${yr}-`) && map[k]?.tierIds?.length);
+    const elY = elapsedInYear(yr);
+    const pctY = elY > 0 ? Math.round((yKeys.length / elY) * 100) : 0;
+    const { current, longest } = streaks(trk);
+
+    const tCounts = {};
+    trk.tiers.forEach(t => tCounts[t.id] = 0);
+    let totalMarks = 0;
+    yKeys.forEach(k => map[k].tierIds.forEach(id => { if (tCounts[id] !== undefined) { tCounts[id]++; totalMarks++; } }));
+
+    // Monthly bars
+    let mHtml = `<div class="mcols">`;
+    for (let m = 0; m < 12; m++) {
+      const mEl = elapsedInMonth(yr, m);
+      const pref = `${yr}-${pad2(m+1)}-`;
+      const mc = {};
+      trk.tiers.forEach(t => mc[t.id] = 0);
+      yKeys.forEach(k => { if (k.startsWith(pref)) { const tid = map[k].tierIds[0]; if (mc[tid] !== undefined) mc[tid]++; } });
+      const segs = trk.tiers.map(t => {
+        const p = mEl > 0 ? (mc[t.id] / mEl) * 100 : 0;
+        return p > 0 ? `<div style="height:${p}%;width:100%;background:${t.color}"></div>` : '';
+      }).join('');
+      mHtml += `<div class="mcol"><div class="mcol-track">${segs}</div><span class="mcol-lbl">${MONTHS_INIT[m]}</span></div>`;
+    }
+    mHtml += `</div>`;
+
+    // Weekday bars
+    const startOn = state.settings.weekStartsOn ?? 1;
+    const wdArr = Array.from({ length: 7 }, (_, i) => ({ i, name: WD_SHORT[i], tot: 0, act: 0, t: {} }));
+    yKeys.forEach(k => {
+      const w = fromKey(k).getDay();
+      wdArr[w].tot++;
+      if (dayRole(trk, k) === 'active') wdArr[w].act++;
+      const tid = map[k].tierIds[0];
+      wdArr[w].t[tid] = (wdArr[w].t[tid] || 0) + 1;
+    });
+    let bestWd = -1, bestRate = 0;
+    wdArr.forEach(w => { const r = w.tot ? w.act / w.tot : 0; if (r > bestRate && w.act > 0) { bestRate = r; bestWd = w.i; } });
+    const maxWd = Math.max(1, ...wdArr.map(w => w.tot));
+    let wdHtml = '';
+    for (let r = 0; r < 7; r++) {
+      const w = wdArr[(startOn + r) % 7];
+      const segs = trk.tiers.map(t => {
+        const c = w.t[t.id] || 0;
+        return c ? `<div class="hbar-seg" style="width:${(c/maxWd)*100}%;background:${t.color}"></div>` : '';
+      }).join('');
+      wdHtml += `<div class="hbar-row"><div class="row-between"><span style="font-size:12px;font-weight:600">${w.name} ${w.i===bestWd?`<span class="chip chip-sage">Strongest</span>`:''}</span><span class="tiny tabular">${w.tot} logged</span></div><div class="hbar-track">${segs}</div></div>`;
+    }
+
+    // YoY bars
+    const ys = new Set([new Date().getFullYear(), yr]);
+    Object.keys(map).forEach(k => { if (map[k]?.tierIds?.length) ys.add(+k.slice(0,4)); });
+    const yoyHtml = [...ys].sort((a,b)=>b-a).map(y => {
+      const yk = Object.keys(map).filter(k => k.startsWith(`${y}-`) && map[k]?.tierIds?.length);
+      const dy = diy(y);
+      const p = Math.round((yk.length / dy) * 100);
+      const segs = trk.tiers.map(t => {
+        const c = yk.filter(k => map[k].tierIds[0] === t.id).length;
+        return c ? `<div class="hbar-seg" style="width:${(c/dy)*100}%;background:${t.color}"></div>` : '';
+      }).join('');
+      return `<div class="hbar-row"><div class="row-between"><span class="tabular" style="font-weight:650;font-size:12.5px">${y}</span><span class="tiny tabular">${yk.length}/${dy} (${p}%)</span></div><div class="hbar-track">${segs}</div></div>`;
+    }).join('');
+
+    // Cross-tracker correlation
+    const others = state.trackers.filter(t => t.id !== trk.id);
+    if (others.length && (!ui.corrTrackerId || ui.corrTrackerId === trk.id || !getTrk(ui.corrTrackerId))) ui.corrTrackerId = others[0].id;
+    const corrHtml = others.length ? buildCorrHtml(trk, getTrk(ui.corrTrackerId), others) : '';
+
+    // Manage trackers
+    const act = activeTrackers(), arch = archivedTrackers();
+    const renderManageRow = (t, i, arr, isArch) => `
+      <div class="manage-row">
+        <div class="row" style="min-width:0;align-items:flex-start">
+          <span style="font-size:18px">${esc(t.emoji)}</span>
+          <div style="min-width:0">
+            <div style="font-weight:650;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.name)}</div>
+            <div class="mini-dots" style="margin-top:3px">${t.tiers.slice(0,6).map(ti=>`<span style="background:${ti.color}"></span>`).join('')}</div>
+          </div>
+        </div>
+        <div class="row" style="gap:1px;flex-shrink:0">
+          ${!isArch ? `<button class="btn-icon btn-icon-sm" data-m-mv="-1" data-tid="${t.id}" ${i===0?'disabled':''} type="button">↑</button><button class="btn-icon btn-icon-sm" data-m-mv="1" data-tid="${t.id}" ${i===arr.length-1?'disabled':''} type="button">↓</button>` : ''}
+          <button class="btn-icon btn-icon-sm" data-m-edit="${t.id}" type="button" title="Edit">✎</button>
+          <button class="btn-icon btn-icon-sm" data-m-dup="${t.id}" type="button" title="Duplicate">⧉</button>
+          <button class="btn-icon btn-icon-sm" data-m-arch="${t.id}" type="button" title="${isArch?'Restore':'Archive'}">${isArch?'↩':'▤'}</button>
+          <button class="btn-icon btn-icon-sm" style="color:var(--danger)" data-m-del="${t.id}" type="button" title="Delete">✕</button>
+        </div>
+      </div>`;
+
+    main.innerHTML = `
+      <div class="card" style="padding:10px">
+        <div class="row-between">
+          <select class="field-select" id="st-trk" style="flex:1;padding:6px 10px">
+            ${state.trackers.map(t => `<option value="${t.id}" ${t.id===trk.id?'selected':''}>${esc(t.emoji)} ${esc(t.name)}${t.archived?' (Archived)':''}</option>`).join('')}
+          </select>
+          <div class="yr-step">
+            <button class="btn-icon btn-icon-sm" style="width:24px;height:24px" id="st-yp" type="button">‹</button>
+            <span class="yr-step-val tabular">${yr}</span>
+            <button class="btn-icon btn-icon-sm" style="width:24px;height:24px" id="st-yn" type="button">›</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-3">
+        <div class="kpi-card"><div class="kpi-lbl">Current Streak</div><div class="kpi-val tabular">${current}</div><div class="kpi-sub">days active</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">Longest Streak</div><div class="kpi-val tabular">${longest}</div><div class="kpi-sub">all-time best</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">Logged</div><div class="kpi-val tabular">${pctY}%</div><div class="kpi-sub tabular">${yKeys.length}/${elY} days</div></div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title">Tier Breakdown</h3>
+        ${trk.tiers.map(t => {
+          const c = tCounts[t.id] || 0;
+          const p = totalMarks ? Math.round((c / totalMarks) * 100) : 0;
+          const rc = t.streakRole === 'active' ? `<span class="chip chip-sage">Active</span>` : t.streakRole === 'neutral' ? `<span class="chip chip-amber">Freeze</span>` : `<span class="chip">Break</span>`;
+          return `<div class="hbar-row"><div class="row-between"><span class="row" style="gap:6px"><span class="leg-swatch" style="background:${t.color};margin:0"></span><span style="font-size:12.5px;font-weight:600">${esc(t.name)}</span>${rc}</span><span class="tiny tabular">${c} · ${p}%</span></div><div class="hbar-track"><div class="hbar-seg" style="width:${p}%;background:${t.color}"></div></div></div>`;
+        }).join('')}
+      </div>
+
+      <div class="card"><h3 class="section-title">Monthly · ${yr}</h3>${mHtml}</div>
+      <div class="card"><h3 class="section-title">Weekday · ${yr}</h3>${wdHtml}</div>
+      <div class="card"><h3 class="section-title">Year-over-Year</h3>${yoyHtml}</div>
+      ${corrHtml}
+
+      <div class="card">
+        <div class="row-between" style="margin-bottom:6px">
+          <h3 class="section-title" style="margin:0">Trackers</h3>
+          <button class="btn btn-primary btn-xs" id="m-new" type="button">+ Create New Tracker</button>
+        </div>
+        ${act.map((t,i) => renderManageRow(t,i,act,false)).join('')}
+        ${arch.length ? `<div class="dd-divider" style="margin-top:8px">Archived</div>${arch.map((t,i) => renderManageRow(t,i,arch,true)).join('')}` : ''}
+      </div>
+
+      ${settingsHtml()}
+    `;
+
+    document.getElementById('st-trk').onchange = e => { ui.statsTrackerId = e.target.value; render(); };
+    document.getElementById('st-yp').onclick = () => { ui.selectedYear--; render(); };
+    document.getElementById('st-yn').onclick = () => { ui.selectedYear++; render(); };
+    document.getElementById('corr-sel')?.addEventListener('change', e => { ui.corrTrackerId = e.target.value; render(); });
+    document.getElementById('m-new').onclick = () => openTrackerEditor(null);
+
+    main.querySelectorAll('[data-m-mv]').forEach(b => b.onclick = () => reorderTracker(b.dataset.tid, +b.dataset.mMv, false));
+    main.querySelectorAll('[data-m-edit]').forEach(b => b.onclick = () => openTrackerEditor(b.dataset.mEdit));
+    main.querySelectorAll('[data-m-dup]').forEach(b => b.onclick = () => {
+      const orig = getTrk(b.dataset.mDup);
+      if (!orig) return;
+      const copy = clone(orig);
+      copy.id = uid('trk');
+      copy.name = orig.name + ' Copy';
+      copy.tiers.forEach(t => t.id = uid('tier'));
+      state.trackers.push(copy);
+      save();
+      toast('Duplicated tracker');
+      render();
+    });
+    main.querySelectorAll('[data-m-arch]').forEach(b => b.onclick = () => {
+      const t = getTrk(b.dataset.mArch);
+      if (!t) return;
+      t.archived = !t.archived;
+      save();
+      toast(t.archived ? 'Archived tracker' : 'Restored tracker');
+      render();
+    });
+    main.querySelectorAll('[data-m-del]').forEach(b => b.onclick = () => openDeleteTrackerModal(b.dataset.mDel));
+    bindSettings();
+  }
+
+  function buildCorrHtml(a, b, others) {
+    if (!b) return '';
+    const ma = state.entries[a.id] || {}, mb = state.entries[b.id] || {};
+    const shared = Object.keys(ma).filter(k => ma[k]?.tierIds?.length && mb[k]?.tierIds?.length);
+    let body = '';
+    if (shared.length < 3) {
+      body = `<p class="muted" style="margin:8px 0 0">Log both trackers on at least 3 overlapping days to reveal patterns.</p>`;
+    } else {
+      let best = null;
+      const rows = a.tiers.map(tA => {
+        const da = shared.filter(k => ma[k].tierIds.includes(tA.id));
+        const cb = {}; b.tiers.forEach(tB => cb[tB.id] = 0);
+        da.forEach(k => { const id = mb[k].tierIds[0]; if (cb[id] !== undefined) cb[id]++; });
+        if (da.length >= 2) {
+          b.tiers.forEach(tB => {
+            const p = cb[tB.id] / da.length;
+            const rest = shared.filter(k => !ma[k].tierIds.includes(tA.id));
+            const rp = rest.length ? rest.filter(k => mb[k].tierIds.includes(tB.id)).length / rest.length : 0;
+            if (!best || (p - rp) > best.diff) best = { tA, tB, p, rp, hasR: rest.length > 0, diff: p - rp };
+          });
+        }
+        const segs = b.tiers.map(tB => {
+          const pct = da.length ? (cb[tB.id] / da.length) * 100 : 0;
+          return pct ? `<div class="hbar-seg" style="width:${pct}%;background:${tB.color}"></div>` : '';
+        }).join('');
+        return `<div class="hbar-row"><div class="row-between"><span class="row" style="gap:5px"><span class="leg-swatch" style="background:${tA.color};margin:0"></span><span style="font-size:12px;font-weight:600">${esc(tA.name)}</span></span><span class="tiny tabular">${da.length}d</span></div><div class="hbar-track">${segs}</div></div>`;
+      }).join('');
+      const head = best ? `<div class="corr-box">On <strong>${esc(best.tA.name)}</strong> days, <strong>${esc(b.name)}</strong> was <strong>${esc(best.tB.name)}</strong> <strong class="tabular">${Math.round(best.p*100)}%</strong> of the time${best.hasR ? ` vs. <strong class="tabular">${Math.round(best.rp*100)}%</strong> otherwise.` : '.'}</div>` : '';
+      body = head + rows;
+    }
+    return `
+      <div class="card">
+        <div class="row-between" style="margin-bottom:6px"><h3 class="section-title" style="margin:0">Correlation Peek</h3><span class="tiny tabular">${shared.length} shared days</span></div>
+        <select class="field-select" id="corr-sel" style="padding:6px 10px">${others.map(t => `<option value="${t.id}" ${t.id===b.id?'selected':''}>Compare with ${esc(t.emoji)} ${esc(t.name)}</option>`).join('')}</select>
+        ${body}
+      </div>`;
+  }
+
+  function settingsHtml() {
+    const le = state.settings.lastExportedAt;
+    const hasData = Object.values(state.entries).some(m => Object.keys(m || {}).length > 0);
+    let badge = `<span class="chip">No data</span>`;
+    if (le) {
+      const days = Math.floor((Date.now() - new Date(le).getTime()) / 86400000);
+      badge = days < 30 ? `<span class="chip chip-sage">${days===0?'Today':days+'d ago'}</span>` : `<span class="chip chip-amber">${days}d ago</span>`;
+    } else if (hasData) badge = `<span class="chip chip-amber">Not backed up</span>`;
+
+    return `
+      <div class="card">
+        <h3 class="section-title">Settings</h3>
+        <div class="setting-row">
+          <span style="font-weight:600;font-size:13.5px">Appearance</span>
+          <div class="segmented">
+            <button type="button" data-th="system" class="${state.settings.theme==='system'?'active':''}">System</button>
+            <button type="button" data-th="light" class="${state.settings.theme==='light'?'active':''}">Light</button>
+            <button type="button" data-th="dark" class="${state.settings.theme==='dark'?'active':''}">Dark</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <span style="font-weight:600;font-size:13.5px">Week Starts On</span>
+          <div class="segmented">
+            <button type="button" data-wk="0" class="${state.settings.weekStartsOn===0?'active':''}">Sunday</button>
+            <button type="button" data-wk="1" class="${state.settings.weekStartsOn===1?'active':''}">Monday</button>
+          </div>
+        </div>
+        <div style="padding-top:11px;border-top:1px dashed var(--border);margin-top:6px">
+          <div class="row-between" style="margin-bottom:9px">
+            <div>
+              <div style="font-weight:600;font-size:13.5px">Backup & Restore</div>
+              <div class="tiny tabular">Last exported: ${esc(fmtIsoDate(le))}</div>
+            </div>
+            ${badge}
+          </div>
+          <div class="row-wrap" style="gap:7px">
+            <button class="btn btn-primary btn-sm" id="s-exp-json" type="button">Export JSON</button>
+            <button class="btn btn-soft btn-sm" id="s-imp-json" type="button">Import JSON</button>
+            <button class="btn btn-sm" id="s-exp-csv" type="button">Export CSV</button>
+          </div>
+        </div>
+        <div style="padding-top:11px;border-top:1px dashed var(--border);margin-top:11px">
+          ${ui.resetStep === 1 ? `
+            <div class="warn-box">
+              <div style="font-weight:600;margin-bottom:6px">Erase all trackers & history from this device?</div>
+              <div class="row"><button class="btn btn-danger btn-xs" id="s-rst-go" type="button">Yes, Continue</button><button class="btn btn-xs" id="s-rst-no" type="button">Cancel</button></div>
+            </div>
+          ` : ui.resetStep === 2 ? `
+            <div class="warn-box">
+              <div style="font-weight:600;margin-bottom:6px">Final confirmation: clear localStorage permanently?</div>
+              <div class="row"><button class="btn btn-danger btn-xs" id="s-rst-final" type="button">Erase Everything</button><button class="btn btn-xs" id="s-rst-no" type="button">Cancel</button></div>
+            </div>
+          ` : `<button class="btn btn-danger btn-xs" id="s-rst-arm" type="button">Reset All Data</button>`}
+        </div>
+      </div>`;
+  }
+
+  function bindSettings() {
+    document.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { state.settings.theme = b.dataset.th; save(); applyTheme(); render(); });
+    document.querySelectorAll('[data-wk]').forEach(b => b.onclick = () => { state.settings.weekStartsOn = +b.dataset.wk; save(); render(); });
+    document.getElementById('s-exp-json')?.addEventListener('click', () => window.exportData());
+    document.getElementById('s-imp-json')?.addEventListener('click', () => window.importData());
+    document.getElementById('s-exp-csv')?.addEventListener('click', exportCSV);
+    document.getElementById('s-rst-arm')?.addEventListener('click', () => { ui.resetStep = 1; render(); });
+    document.getElementById('s-rst-go')?.addEventListener('click', () => { ui.resetStep = 2; render(); });
+    document.getElementById('s-rst-no')?.addEventListener('click', () => { ui.resetStep = 0; render(); });
+    document.getElementById('s-rst-final')?.addEventListener('click', () => {
+      const snap = clone(state);
+      state = defaultState();
+      ui.resetStep = 0;
+      ui.yearTrackerId = null;
+      ui.statsTrackerId = null;
+      save();
+      applyTheme();
+      toast('All data cleared', snap);
+      render();
+    });
+  }
+
+  /* ============================================================
+     MODALS: PIXEL EDITOR, TRACKER EDITOR, DELETE, IMPORT PREVIEW
+     ============================================================ */
+  const closeModal = () => { document.getElementById('modal-root').innerHTML = ''; };
+
+  function openPixelSheet(tid, dkInit) {
+    let dk = dkInit;
+    const draw = () => {
+      const trk = getTrk(tid);
+      if (!trk) return;
+      const e = getEntry(tid, dk) || { tierIds: [], note: '' };
+      const logged = e.tierIds.length > 0;
+      const btns = trk.tiers.map(t => {
+        const sel = e.tierIds.includes(t.id);
+        return `<button class="tier-pill ${sel?'selected':(logged?'dimmed':'')}" type="button" data-ps-t="${t.id}" style="background:${t.color};color:${inkFor(t.color)}">${sel?'✓ ':''}${esc(t.name)}</button>`;
+      }).join('');
+
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-bg" id="m-bg">
+          <div class="modal-sheet">
+            <div class="handle"></div>
+            <div class="row-between" style="margin-bottom:8px">
+              <div style="min-width:0">
+                <h3 class="sheet-title">${esc(trk.emoji)} ${esc(trk.name)}</h3>
+                <div class="muted tabular">${esc(fmtDateShort(dk))}${dk===todayKey()?' · Today':''}</div>
+              </div>
+              <div class="row" style="gap:4px">
+                <button class="btn-icon" id="ps-prev" type="button" aria-label="Previous day">‹</button>
+                <button class="btn-icon" id="ps-next" type="button" aria-label="Next day">›</button>
+              </div>
+            </div>
+            <div class="tier-pills" style="margin:12px 0">${btns}</div>
+            <label class="field-label">Note</label>
+            <textarea class="field-textarea" id="ps-note" placeholder="Optional note...">${esc(e.note || '')}</textarea>
+            <div class="row-between" style="margin-top:12px">
+              <button class="btn btn-danger btn-sm" id="ps-clear" type="button">Clear Day</button>
+              <button class="btn btn-primary" id="ps-done" type="button">Done</button>
+            </div>
+          </div>
+        </div>`;
+      document.getElementById('m-bg').onclick = ev => { if (ev.target.id === 'm-bg') { closeModal(); render(); } };
+      document.getElementById('ps-done').onclick = () => { closeModal(); render(); };
+      document.getElementById('ps-prev').onclick = () => { dk = addDays(dk, -1); draw(); };
+      document.getElementById('ps-next').onclick = () => { dk = addDays(dk, 1); draw(); };
+      document.querySelectorAll('[data-ps-t]').forEach(b => b.onclick = () => {
+        const cur = getEntry(tid, dk) || { tierIds: [], note: '' };
+        let next = [...cur.tierIds];
+        const tId = b.dataset.psT;
+        let snap = null;
+        if (trk.splitMode) {
+          if (next.includes(tId)) { snap = clone(state); next = next.filter(x => x !== tId); }
+          else { if (next.length >= 2) next.shift(); next.push(tId); }
+        } else {
+          if (next.length === 1 && next[0] === tId) { snap = clone(state); next = []; }
+          else next = [tId];
+        }
+        setEntry(tid, dk, next, cur.note);
+        if (snap) toast('Cleared', snap);
+        draw();
+      });
+      document.getElementById('ps-note').oninput = ev => {
+        const cur = getEntry(tid, dk) || { tierIds: [], note: '' };
+        setEntry(tid, dk, cur.tierIds, ev.target.value);
+      };
+      document.getElementById('ps-clear').onclick = () => {
+        const snap = clone(state);
+        setEntry(tid, dk, [], '');
+        toast('Day cleared', snap);
+        draw();
+      };
+    };
+    draw();
+  }
+
+  function openDeleteTrackerModal(tid) {
+    const trk = getTrk(tid);
+    if (!trk) return;
+    const cnt = Object.keys(state.entries[tid] || {}).length;
+    document.getElementById('modal-root').innerHTML = `
+      <div class="modal-bg" id="m-bg">
+        <div class="modal-sheet">
+          <div class="handle"></div>
+          <h3 class="sheet-title" style="margin-bottom:6px">Delete “${esc(trk.name)}”?</h3>
+          <p class="muted" style="margin:0 0 14px">Removes this tracker and ${cnt} logged day${cnt===1?'':'s'}.</p>
+          <div class="row-between">
+            <button class="btn" id="d-no" type="button">Cancel</button>
+            <button class="btn btn-danger" id="d-yes" type="button">Delete</button>
+          </div>
+        </div>
+      </div>`;
+    document.getElementById('m-bg').onclick = ev => { if (ev.target.id === 'm-bg') closeModal(); };
+    document.getElementById('d-no').onclick = closeModal;
+    document.getElementById('d-yes').onclick = () => {
+      const snap = clone(state);
+      state.trackers = state.trackers.filter(t => t.id !== tid);
+      delete state.entries[tid];
+      if (ui.yearTrackerId === tid) ui.yearTrackerId = null;
+      if (ui.statsTrackerId === tid) ui.statsTrackerId = null;
+      save();
+      closeModal();
+      toast(`Deleted ${trk.name}`, snap);
+      render();
+    };
+  }
+
+  function openTrackerEditor(tid) {
+    const orig = tid ? getTrk(tid) : null;
+    const draft = orig ? clone(orig) : {
+      id: uid('trk'), name: '', emoji: '✨', prompt: '', archived: false, splitMode: false,
+      tiers: [
+        { id: uid('tier'), name: 'Low', color: '#DDD5C7', streakRole: 'break' },
+        { id: uid('tier'), name: 'Good', color: '#B8D8BA', streakRole: 'active' },
+        { id: uid('tier'), name: 'Great', color: '#6B9E78', streakRole: 'active' }
+      ]
+    };
+    let delPending = null;
+    const reassign = {};
+
+    const draw = () => {
+      const root = document.getElementById('modal-root');
+      const rows = draft.tiers.map((t, i) => {
+        const isPend = delPending && delPending.id === t.id;
+        const others = draft.tiers.filter(x => x.id !== t.id);
+        const roleCls = t.streakRole === 'active' ? 'chip-sage' : t.streakRole === 'neutral' ? 'chip-amber' : '';
+        const roleLbl = t.streakRole === 'active' ? 'Active' : t.streakRole === 'neutral' ? 'Freeze' : 'Break';
+        return `
+          <div class="tier-ed">
+            <div class="row-between">
+              <div class="row">
+                <input class="color-native" type="color" data-tc="${i}" value="${normHex(t.color)}">
+                <input class="field-input hex-inp" type="text" data-thx="${i}" value="${normHex(t.color)}" maxlength="7">
+              </div>
+              <div class="row" style="gap:1px">
+                <button class="btn-icon btn-icon-sm" type="button" data-tm="-1" data-ti="${i}" ${i===0?'disabled':''}>↑</button>
+                <button class="btn-icon btn-icon-sm" type="button" data-tm="1" data-ti="${i}" ${i===draft.tiers.length-1?'disabled':''}>↓</button>
+                <button class="btn-icon btn-icon-sm" style="color:var(--danger)" type="button" data-td="${i}" ${draft.tiers.length<=1?'disabled':''}>✕</button>
+              </div>
+            </div>
+            <div class="row">
+              <input class="field-input" type="text" data-tl="${i}" value="${esc(t.name)}" placeholder="Tier name" style="flex:1;padding:6px 9px">
+              <button class="chip ${roleCls}" type="button" data-tr="${i}" style="padding:5px 9px;font-size:11px">${roleLbl}</button>
+            </div>
+            ${isPend ? `
+              <div class="warn-box">
+                <div style="font-weight:600;margin-bottom:5px">Used on ${delPending.cnt} day${delPending.cnt===1?'':'s'}:</div>
+                <select class="field-select" id="ra-sel" style="margin-bottom:6px;padding:5px 8px">
+                  ${others.map(o => `<option value="${o.id}">Reassign to "${esc(o.name)}"</option>`).join('')}
+                  <option value="__CLEAR__">Clear those days</option>
+                </select>
+                <div class="row"><button class="btn btn-danger btn-xs" id="ra-ok" type="button">Remove</button><button class="btn btn-xs" id="ra-no" type="button">Cancel</button></div>
+              </div>` : ''}
+          </div>`;
+      }).join('');
+
+      root.innerHTML = `
+        <div class="modal-bg" id="m-bg">
+          <div class="modal-sheet">
+            <div class="handle"></div>
+            <div class="row-between" style="margin-bottom:10px">
+              <h3 class="sheet-title">${orig ? 'Edit Tracker' : 'New Tracker'}</h3>
+              <button class="btn btn-xs" id="ed-no" type="button">Cancel</button>
+            </div>
+            <div class="row" style="gap:8px;margin-bottom:6px;align-items:flex-end">
+              <div style="width:60px"><label class="field-label">Emoji</label><input class="field-input" id="ed-em" type="text" value="${esc(draft.emoji)}" style="text-align:center"></div>
+              <div style="flex:1"><label class="field-label">Name</label><input class="field-input" id="ed-nm" type="text" value="${esc(draft.name)}" placeholder="e.g. Exercise, Mood"></div>
+            </div>
+            <div class="emoji-strip" style="margin-bottom:10px">${EMOJIS.map(em=>`<button class="emoji-btn" type="button" data-em="${em}">${em}</button>`).join('')}</div>
+            <div style="margin-bottom:10px"><label class="field-label">Prompt (optional)</label><input class="field-input" id="ed-pr" type="text" value="${esc(draft.prompt)}" placeholder="e.g. Any intentional movement"></div>
+            <div class="row-between" style="background:var(--muted);padding:8px 11px;border-radius:11px;margin-bottom:10px">
+              <div><div style="font-weight:600;font-size:13px">Split Pixel Mode</div><div class="tiny">Up to 2 tiers per day</div></div>
+              <button class="switch ${draft.splitMode?'on':''}" id="ed-sp" type="button"></button>
+            </div>
+            <div style="margin-bottom:10px">
+              <label class="field-label">Starter Palettes</label>
+              <div class="pal-strip">${PALETTES.map((p,i)=>`<button class="pal-btn" type="button" data-pal="${i}"><div class="pal-dots">${p.colors.slice(0,5).map(c=>`<span style="background:${c}"></span>`).join('')}</div><span>${p.name}</span></button>`).join('')}</div>
+            </div>
+            <div class="row-between" style="margin-bottom:6px"><label class="field-label" style="margin:0">Tiers (tap chip to cycle Active/Freeze/Break)</label><button class="btn btn-soft btn-xs" id="ed-add" type="button">+ Tier</button></div>
+            ${rows}
+            <button class="btn btn-primary" id="ed-save" type="button" style="width:100%;margin-top:8px;padding:11px">${orig ? 'Save Changes' : 'Create Tracker'}</button>
+          </div>
+        </div>`;
+
+      document.getElementById('m-bg').onclick = ev => { if (ev.target.id === 'm-bg') closeModal(); };
+      document.getElementById('ed-no').onclick = closeModal;
+      document.getElementById('ed-em').oninput = ev => draft.emoji = ev.target.value;
+      document.getElementById('ed-nm').oninput = ev => draft.name = ev.target.value;
+      document.getElementById('ed-pr').oninput = ev => draft.prompt = ev.target.value;
+      document.getElementById('ed-sp').onclick = () => { draft.splitMode = !draft.splitMode; draw(); };
+      root.querySelectorAll('[data-em]').forEach(b => b.onclick = () => { draft.emoji = b.dataset.em; draw(); });
+      root.querySelectorAll('[data-pal]').forEach(b => b.onclick = () => {
+        const cs = PALETTES[+b.dataset.pal].colors;
+        draft.tiers.forEach((t, i) => t.color = cs[i % cs.length]);
+        draw();
+      });
+      root.querySelectorAll('[data-tc]').forEach(el => el.oninput = () => {
+        const i = +el.dataset.tc; draft.tiers[i].color = el.value.toUpperCase();
+        const hx = root.querySelector(`[data-thx="${i}"]`); if (hx) hx.value = el.value.toUpperCase();
+      });
+      root.querySelectorAll('[data-thx]').forEach(el => el.oninput = () => {
+        const i = +el.dataset.thx, n = normHex(el.value, null);
+        if (n) { draft.tiers[i].color = n; const c = root.querySelector(`[data-tc="${i}"]`); if (c) c.value = n; }
+      });
+      root.querySelectorAll('[data-tl]').forEach(el => el.oninput = () => draft.tiers[+el.dataset.tl].name = el.value);
+      root.querySelectorAll('[data-tr]').forEach(b => b.onclick = () => {
+        const t = draft.tiers[+b.dataset.tr];
+        t.streakRole = t.streakRole === 'active' ? 'neutral' : t.streakRole === 'neutral' ? 'break' : 'active';
+        draw();
+      });
+      root.querySelectorAll('[data-tm]').forEach(b => b.onclick = () => {
+        const i = +b.dataset.ti, j = i + (+b.dataset.tm);
+        if (j < 0 || j >= draft.tiers.length) return;
+        [draft.tiers[i], draft.tiers[j]] = [draft.tiers[j], draft.tiers[i]];
+        draw();
+      });
+      root.querySelectorAll('[data-td]').forEach(b => b.onclick = () => {
+        const i = +b.dataset.td, t = draft.tiers[i];
+        const cnt = orig ? Object.values(state.entries[orig.id] || {}).filter(e => e?.tierIds?.includes(t.id)).length : 0;
+        if (cnt > 0) { delPending = { id: t.id, cnt }; draw(); }
+        else { draft.tiers.splice(i, 1); delPending = null; draw(); }
+      });
+      document.getElementById('ra-no')?.addEventListener('click', () => { delPending = null; draw(); });
+      document.getElementById('ra-ok')?.addEventListener('click', () => {
+        reassign[delPending.id] = document.getElementById('ra-sel').value;
+        draft.tiers = draft.tiers.filter(x => x.id !== delPending.id);
+        delPending = null;
+        draw();
+      });
+      document.getElementById('ed-add').onclick = () => {
+        draft.tiers.push({ id: uid('tier'), name: `Tier ${draft.tiers.length + 1}`, color: AUTO_COLORS[draft.tiers.length % AUTO_COLORS.length], streakRole: 'active' });
+        draw();
+      };
+      document.getElementById('ed-save').onclick = () => {
+        const nm = draft.name.trim();
+        if (!nm) { toast('Enter a tracker name'); return; }
+        draft.name = nm;
+        draft.tiers.forEach((t, i) => { t.name = t.name.trim() || `Tier ${i+1}`; t.color = normHex(t.color); });
+        if (orig) {
+          const map = state.entries[orig.id] || {};
+          Object.keys(reassign).forEach(oldId => {
+            const tgt = reassign[oldId];
+            Object.keys(map).forEach(dk => {
+              const e = map[dk];
+              if (!e?.tierIds?.includes(oldId)) return;
+              e.tierIds = tgt === '__CLEAR__' ? e.tierIds.filter(x => x !== oldId) : [...new Set(e.tierIds.map(x => x === oldId ? tgt : x))];
+              if (!e.tierIds.length && !e.note) delete map[dk];
+            });
+          });
+          const idx = state.trackers.findIndex(x => x.id === orig.id);
+          if (idx >= 0) state.trackers[idx] = draft;
+        } else {
+          state.trackers.push(draft);
+          ui.yearTrackerId = draft.id;
+          ui.statsTrackerId = draft.id;
+        }
+        save();
+        closeModal();
+        toast(orig ? 'Tracker updated' : 'Tracker created');
+        render();
+      };
+    };
+    draw();
+  }
+
+  /* ============================================================
+     SHARE / DOWNLOAD & HIGH-DPI 2x PNG EXPORT (RIGHT-SIDE LEGEND)
+     ============================================================ */
+  async function shareOrSave(blob, filename, title) {
+    try {
+      const file = new File([blob], filename, { type: blob.type });
+      if (navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file], title });
+        return 'shared';
+      }
+    } catch (e) { if (e?.name === 'AbortError') return 'cancelled'; }
+    const u = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = u; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 1000);
+    return 'downloaded';
+  }
+
+  function rrect(ctx, x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+  }
+
+  function exportPNG(tid, yr) {
+    const trk = getTrk(tid);
+    if (!trk) return;
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const C = dark
+      ? { bg:'#171411', card:'#221E1A', border:'#383129', empty:'#2C2621', text:'#F2EAE0', muted:'#A79A8C', accent:'#DE896A' }
+      : { bg:'#F7F3EB', card:'#FFFDF9', border:'#E4DACB', empty:'#EFE9DD', text:'#2D2620', muted:'#786B5E', accent:'#C26D4F' };
+    const W = 1040, H = 1260;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d');
+
+    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+    rrect(ctx, 40, 40, W - 80, H - 80, 32);
+    ctx.fillStyle = C.card; ctx.fill(); ctx.strokeStyle = C.border; ctx.lineWidth = 3; ctx.stroke();
+
+    ctx.fillStyle = C.text; ctx.textAlign = 'left';
+    ctx.font = '600 42px Georgia, serif';
+    ctx.fillText(`${trk.emoji} ${trk.name}`, 84, 118);
+    ctx.fillStyle = C.muted; ctx.textAlign = 'right';
+    ctx.font = '600 34px Georgia, serif';
+    ctx.fillText(String(yr), W - 84, 118);
+
+    // 12x31 Grid on left, Legend on right
+    const gx = 108, gy = 178, cs = 36, rg = 28, gap = 7;
+    ctx.textAlign = 'center'; ctx.fillStyle = C.muted; ctx.font = '700 18px -apple-system, sans-serif';
+    MONTHS_INIT.forEach((m, i) => ctx.fillText(m, gx + i * (cs + gap) + cs/2, gy - 14));
+
+    let logged = 0;
+    const tc = {}; trk.tiers.forEach(t => tc[t.id] = 0);
+    for (let d = 1; d <= 31; d++) {
+      const y = gy + (d - 1) * (rg + gap - 1);
+      ctx.textAlign = 'right'; ctx.fillStyle = C.muted; ctx.font = '600 14px -apple-system, sans-serif';
+      ctx.fillText(String(d), gx - 10, y + rg - 8);
+      for (let m = 0; m < 12; m++) {
+        if (d > dim(yr, m)) continue;
+        const x = gx + m * (cs + gap);
+        const dk = `${yr}-${pad2(m+1)}-${pad2(d)}`;
+        const e = getEntry(tid, dk);
+        const ts = (e?.tierIds || []).map(id => trk.tiers.find(z => z.id === id)).filter(Boolean);
+        rrect(ctx, x, y, cs, rg, 6);
+        if (!ts.length) { ctx.fillStyle = C.empty; ctx.fill(); }
+        else {
+          logged++;
+          ts.forEach(t => { if (tc[t.id] !== undefined) tc[t.id]++; });
+          if (ts.length === 1) { ctx.fillStyle = ts[0].color; ctx.fill(); }
+          else {
+            ctx.save(); ctx.clip();
+            ctx.fillStyle = ts[0].color; ctx.fillRect(x, y, cs, rg);
+            ctx.beginPath(); ctx.moveTo(x+cs,y); ctx.lineTo(x+cs,y+rg); ctx.lineTo(x,y+rg); ctx.closePath();
+            ctx.fillStyle = ts[1].color; ctx.fill(); ctx.restore();
+          }
+          if (e.note) { ctx.fillStyle = inkFor(ts[0].color); ctx.beginPath(); ctx.arc(x+cs-6, y+6, 2.5, 0, Math.PI*2); ctx.fill(); }
+        }
+      }
+    }
+
+    // Right-side legend panel
+    const lx = 668;
+    ctx.strokeStyle = C.border; ctx.setLineDash([6,6]); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(lx - 26, gy - 10); ctx.lineTo(lx - 26, 1120); ctx.stroke();
+    ctx.setLineDash([]);
+
+    const { longest } = streaks(trk);
+    ctx.textAlign = 'left'; ctx.fillStyle = C.text; ctx.font = '700 24px -apple-system, sans-serif';
+    ctx.fillText(`${logged} / ${diy(yr)} days`, lx, gy + 16);
+    ctx.fillStyle = C.accent; ctx.font = '600 18px -apple-system, sans-serif';
+    ctx.fillText(`Best streak: ${longest}d`, lx, gy + 46);
+
+    let ly = gy + 98;
+    trk.tiers.forEach(t => {
+      rrect(ctx, lx, ly - 17, 22, 22, 6);
+      ctx.fillStyle = t.color; ctx.fill();
+      ctx.fillStyle = C.text; ctx.font = '600 20px -apple-system, sans-serif';
+      ctx.fillText(t.name, lx + 32, ly);
+      const pct = logged ? Math.round((tc[t.id]/logged)*100) : 0;
+      ctx.fillStyle = C.muted; ctx.font = '500 16px -apple-system, sans-serif';
+      ctx.fillText(`${tc[t.id]} · ${pct}%`, lx + 32, ly + 22);
+      ly += 62;
+    });
+
+    ctx.textAlign = 'center'; ctx.fillStyle = C.muted; ctx.font = '500 18px Georgia, serif';
+    ctx.fillText('Year at a Glance', W / 2, H - 68);
+
+    cv.toBlob(async blob => {
+      if (!blob) return;
+      const slug = trk.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'tracker';
+      const res = await shareOrSave(blob, `year-at-a-glance-${slug}-${yr}.png`, `${trk.name} ${yr}`);
+      if (res === 'downloaded') toast('Saved PNG');
+    }, 'image/png');
+  }
+
+  /* ============================================================
+     BACKUP & RESTORE (window.exportData / window.importData)
+     ============================================================ */
+  window.exportData = async function exportData() {
+    const exportedAt = new Date().toISOString();
+    const payload = {
+      schemaVersion: SCHEMA_VERSION,
+      exportedAt,
+      trackers: state.trackers,
+      entries: state.entries,
+      settings: { ...state.settings, lastExportedAt: exportedAt }
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const res = await shareOrSave(blob, `pixels-backup-${todayKey()}.json`, 'Year at a Glance Backup');
+    if (res !== 'cancelled') {
+      state.settings.lastExportedAt = exportedAt;
+      save();
+      toast('Backup exported');
+      render();
+    }
+  };
+
+  async function exportCSV() {
+    const rows = [['date','tracker','tier_1','tier_2','note']];
+    const q = v => `"${String(v ?? '').replace(/"/g,'""')}"`;
+    state.trackers.forEach(t => {
+      const m = state.entries[t.id] || {};
+      Object.keys(m).sort().forEach(dk => {
+        const e = m[dk];
+        const t1 = t.tiers.find(x => x.id === e.tierIds?.[0])?.name || '';
+        const t2 = t.tiers.find(x => x.id === e.tierIds?.[1])?.name || '';
+        rows.push([dk, t.name, t1, t2, e.note || '']);
+      });
+    });
+    const blob = new Blob([rows.map(r => r.map(q).join(',')).join('\n')], { type: 'text/csv;charset=utf-8' });
+    const res = await shareOrSave(blob, `year-at-a-glance-${todayKey()}.csv`, 'Year at a Glance CSV');
+    if (res === 'downloaded') toast('CSV exported');
+  }
+
+  window.importData = function importData() {
+    const el = document.getElementById('import-input');
+    el.value = ''; el.click();
+  };
+
+  document.getElementById('import-input').addEventListener('change', e => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const raw = JSON.parse(String(r.result));
+        if (!raw || !Array.isArray(raw.trackers) || typeof raw.entries !== 'object') { toast('Invalid backup JSON'); return; }
+        openImportPreview(migrateData(raw), raw.exportedAt);
+      } catch { toast('Could not parse JSON'); }
+    };
+    r.readAsText(f);
+  });
+
+  function openImportPreview(data, expAt) {
+    let dayCnt = 0; const yrs = new Set();
+    Object.values(data.entries).forEach(m => Object.keys(m || {}).forEach(k => { dayCnt++; yrs.add(k.slice(0,4)); }));
+    document.getElementById('modal-root').innerHTML = `
+      <div class="modal-bg" id="m-bg">
+        <div class="modal-sheet">
+          <div class="handle"></div>
+          <h3 class="sheet-title" style="margin-bottom:6px">Import Backup</h3>
+          <p class="muted" style="margin:0 0 14px">Found <strong>${data.trackers.length}</strong> tracker${data.trackers.length===1?'':'s'}, <strong>${dayCnt}</strong> logged day${dayCnt===1?'':'s'} across <strong>${yrs.size}</strong> year${yrs.size===1?'':'s'}${expAt ? ` (exported ${esc(fmtIsoDate(expAt))})` : ''}.</p>
+          <div class="row-between">
+            <button class="btn" id="im-no" type="button">Cancel</button>
+            <div class="row">
+              <button class="btn btn-soft" id="im-merge" type="button">Merge</button>
+              <button class="btn btn-primary" id="im-rep" type="button">Replace</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    document.getElementById('m-bg').onclick = ev => { if (ev.target.id === 'm-bg') closeModal(); };
+    document.getElementById('im-no').onclick = closeModal;
+    document.getElementById('im-merge').onclick = () => {
+      const snap = clone(state);
+      const ids = new Set(state.trackers.map(t => t.id));
+      data.trackers.forEach(t => { if (!ids.has(t.id)) state.trackers.push(t); });
+      Object.keys(data.entries).forEach(tid => {
+        if (!state.entries[tid]) state.entries[tid] = {};
+        Object.assign(state.entries[tid], data.entries[tid]);
+      });
+      save(); closeModal(); toast('Backup merged', snap); render();
+    };
+    document.getElementById('im-rep').onclick = () => {
+      const snap = clone(state);
+      state = data;
+      ui.yearTrackerId = null; ui.statsTrackerId = null;
+      save(); applyTheme(); closeModal(); toast('Backup restored', snap); render();
+    };
+  }
+
+  /* ============================================================
+     INIT
+     ============================================================ */
+  document.getElementById('hdr-new-btn').onclick = () => openTrackerEditor(null);
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.onclick = () => { ui.tab = b.dataset.tab; ui.yearsMenuOpen = false; render(); };
+  });
+
+  applyTheme();
+  render();
+})();
+</script>
+</body>
+</html>
