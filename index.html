@@ -1254,7 +1254,6 @@
   function normalizeBackup(input) {
     const base = defaultState();
     if (!input || typeof input !== 'object') return base;
-    // Unwrap nested wrapper keys if present
     const raw = (input.data && typeof input.data === 'object') ? input.data
       : (input.state && typeof input.state === 'object') ? input.state
       : (input.backup && typeof input.backup === 'object') ? input.backup
@@ -1292,7 +1291,6 @@
       const outerKeys = Object.keys(rawEntries);
       const isDateOuter = outerKeys.length > 0 && outerKeys.every(isDateKey);
       if (isDateOuter) {
-        // Flip YYYY-MM-DD -> trackerId -> val into canonical entries[trackerId][date]
         outerKeys.forEach(dk => {
           const dayMap = rawEntries[dk];
           if (!dayMap || typeof dayMap !== 'object') return;
@@ -1550,12 +1548,37 @@
   }
 
   /* ============================================================
-     RENDER DISPATCH
+     SCROLL PRESERVATION & RENDER DISPATCH
      ============================================================ */
+  const tabScrollPositions = {};
+  let lastRenderedTab = null;
+
+  function captureScrollPositions() {
+    document.querySelectorAll('[data-scroll-tab]').forEach(el => {
+      tabScrollPositions[el.dataset.scrollTab] = el.scrollTop;
+    });
+  }
+
+  function restoreScrollPositions(activeTab) {
+    const saved = tabScrollPositions[activeTab];
+    if (typeof saved !== 'number') return;
+    requestAnimationFrame(() => {
+      const el = document.querySelector(`[data-scroll-tab="${activeTab}"]`);
+      if (!el) return;
+      const prev = el.style.scrollBehavior;
+      el.style.scrollBehavior = 'auto';
+      el.scrollTop = saved;
+      el.style.scrollBehavior = prev;
+    });
+  }
+
   let yearRO = null;
   function detachYearRO() { if (yearRO) { yearRO.disconnect(); yearRO = null; } }
 
   function render() {
+    const sameTab = lastRenderedTab === ui.tab;
+    if (sameTab) captureScrollPositions();
+
     detachYearRO();
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === ui.tab));
     const cu = catchUpInfo();
@@ -1565,6 +1588,15 @@
     if (ui.tab === 'today') renderToday(main, cu);
     else if (ui.tab === 'years') renderYears(main);
     else renderStats(main);
+
+    if (sameTab) {
+      restoreScrollPositions(ui.tab);
+    } else {
+      tabScrollPositions[ui.tab] = 0;
+      const el = document.querySelector(`[data-scroll-tab="${ui.tab}"]`);
+      if (el) el.scrollTop = 0;
+    }
+    lastRenderedTab = ui.tab;
   }
 
   function emptyStateHtml() {
@@ -1600,7 +1632,7 @@
 
   function renderToday(main, cu) {
     if (state.trackers.length === 0) {
-      main.innerHTML = `<div id="view-today"><div class="today-scroll">${emptyStateHtml()}</div></div>`;
+      main.innerHTML = `<div id="view-today"><div class="today-scroll" data-scroll-tab="today">${emptyStateHtml()}</div></div>`;
       bindEmptyState();
       return;
     }
@@ -1734,7 +1766,7 @@
             <button class="btn btn-xs ${ui.arrangeMode ? 'btn-soft' : ''}" id="td-arrange" type="button">${ui.arrangeMode ? 'Done' : 'Arrange'}</button>
           </div>
         </div>
-        <div class="today-scroll">
+        <div class="today-scroll" data-scroll-tab="today">
           ${cardsHtml}
           <div style="text-align:center;padding-top:4px;flex-shrink:0">
             <button class="btn btn-sm" id="td-new-trk" type="button">+ New Tracker</button>
@@ -1742,7 +1774,7 @@
         </div>
       </div>`;
 
-    const changeDate = dk => { ui.selectedDate = dk; ui.expandedMap = {}; ui.expandedNotes = {}; render(); };
+    const changeDate = dk => { ui.selectedDate = dk; ui.expandedMap = {}; ui.expandedNotes = {}; tabScrollPositions.today = 0; render(); };
     document.getElementById('td-prev').onclick = () => changeDate(addDays(ui.selectedDate, -1));
     document.getElementById('td-next').onclick = () => changeDate(addDays(ui.selectedDate, 1));
     document.getElementById('td-picker').onchange = e => { if (e.target.value) changeDate(e.target.value); };
@@ -1803,9 +1835,13 @@
     if (shouldCollapse) {
       ui.expandedMap[tid] = true;
       render();
+      const scrollAtCollapse = document.querySelector('[data-scroll-tab="today"]')?.scrollTop ?? tabScrollPositions.today;
       ui.collapseTimer = setTimeout(() => {
         ui.expandedMap[tid] = false;
-        if (ui.tab === 'today' && ui.selectedDate === dk) render();
+        if (ui.tab === 'today' && ui.selectedDate === dk) {
+          if (typeof scrollAtCollapse === 'number') tabScrollPositions.today = scrollAtCollapse;
+          render();
+        }
       }, 230);
     } else {
       render();
@@ -1829,7 +1865,7 @@
      ============================================================ */
   function renderYears(main) {
     if (state.trackers.length === 0) {
-      main.innerHTML = `<div id="view-today"><div class="today-scroll">${emptyStateHtml()}</div></div>`;
+      main.innerHTML = `<div id="view-today"><div class="today-scroll" data-scroll-tab="today">${emptyStateHtml()}</div></div>`;
       bindEmptyState();
       return;
     }
@@ -2029,7 +2065,6 @@
       html += `</div>`;
       container.innerHTML = html;
     } else {
-      // H1 (Jan–Jun) and H2 (Jul–Dec) stacked vertically, 7 rows x ~27 cols each
       const startOn = state.settings.weekStart ?? 1;
       const buildHalf = (m0, m1) => {
         const first = new Date(yr, m0, 1, 12, 0, 0);
@@ -2083,7 +2118,7 @@
      ============================================================ */
   function renderStats(main) {
     if (state.trackers.length === 0) {
-      main.innerHTML = `<div id="view-stats"><div class="stats-scroll">${emptyStateHtml()}${settingsHtml()}</div></div>`;
+      main.innerHTML = `<div id="view-stats"><div class="stats-scroll" data-scroll-tab="stats">${emptyStateHtml()}${settingsHtml()}</div></div>`;
       bindEmptyState();
       bindSettings();
       return;
@@ -2103,7 +2138,6 @@
     let totalMarks = 0;
     yKeys.forEach(k => map[k].tierIds.forEach(id => { if (tCounts[id] !== undefined) { tCounts[id]++; totalMarks++; } }));
 
-    // Monthly breakdown (% of month elapsed)
     let mHtml = `<div class="mcols">`;
     for (let m = 0; m < 12; m++) {
       const mEl = elapsedInMonth(yr, m);
@@ -2119,7 +2153,6 @@
     }
     mHtml += `</div>`;
 
-    // Weekday breakdown
     const startOn = state.settings.weekStart ?? 1;
     const wdArr = Array.from({ length: 7 }, (_, i) => ({ i, name: WD_SHORT[i], tot: 0, act: 0 }));
     yKeys.forEach(k => {
@@ -2134,7 +2167,6 @@
       wdHtml += `<div class="bar-row"><div class="row-between"><span style="font-size:14px;font-weight:600">${w.name}</span><span class="small tabular">${rate}% active (${w.tot} logged)</span></div><div class="bar-track"><div class="bar-seg" style="width:${rate}%;background:var(--accent)"></div></div></div>`;
     }
 
-    // Year-over-Year comparison
     const yrs = new Set([new Date().getFullYear(), yr]);
     Object.keys(map).forEach(k => { if (map[k]?.tierIds?.length) yrs.add(+k.slice(0, 4)); });
     const yoyHtml = yrs.size > 1 ? `
@@ -2147,7 +2179,6 @@
         }).join('')}
       </div>` : '';
 
-    // Correlation peek
     const others = state.trackers.filter(t => t.id !== trk.id);
     if (others.length && (!ui.corrTrackerId || ui.corrTrackerId === trk.id || !getTrk(ui.corrTrackerId))) ui.corrTrackerId = others[0].id;
     const corrHtml = others.length ? buildCorrHtml(trk, getTrk(ui.corrTrackerId), others) : '';
@@ -2171,7 +2202,7 @@
 
     main.innerHTML = `
       <div id="view-stats">
-        <div class="stats-scroll">
+        <div class="stats-scroll" data-scroll-tab="stats">
           <div class="card" style="padding:10px 12px">
             <div class="row-between">
               <select class="field-select" id="st-trk" style="flex:1;padding:8px 10px">
